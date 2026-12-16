@@ -488,9 +488,9 @@
       <div class="name">GRUPO CABRAL</div>
       <div class="sub">Controle financeiro</div>
     </div>
-    <div class="auth-tabs" role="group" aria-label="Entrar ou criar cadastro">
+    <div class="auth-tabs" id="authTabs" role="group" aria-label="Entrar ou criar conta">
       <button type="button" id="tabLogin" class="active">Entrar</button>
-      <button type="button" id="tabRegister">Criar cadastro</button>
+      <button type="button" id="tabRegister">Criar conta</button>
     </div>
     <form class="auth-form" id="loginForm" autocomplete="on">
       <div class="field"><label for="lEmail">E-mail</label>
@@ -510,6 +510,22 @@
       <div class="field"><label for="rPass">Senha</label>
         <input id="rPass" type="password" required minlength="6" autocomplete="new-password" placeholder="Mínimo de 6 caracteres"></div>
       <button class="btn btn-gold" type="submit" id="registerBtn">Criar minha conta</button>
+    </form>
+    <!-- Configuração do administrador: só aparece pelo caminho discreto
+         do dono (#configurar-adm no fim do link) e só enquanto ainda não
+         existe administrador neste navegador. Cliente nunca vê esta tela. -->
+    <form class="auth-form" id="adminForm" autocomplete="on" style="display:none">
+      <p class="auth-hint">Configurar o administrador deste navegador. Cadastre seu nome, sua empresa, seu e-mail e crie sua senha. Só esse login abre o Painel ADM. Depois de criado, esta tela não aparece mais.</p>
+      <div class="field"><label for="aName">Seu nome</label>
+        <input id="aName" type="text" required autocomplete="name" maxlength="80" placeholder="Nome completo"></div>
+      <div class="field"><label for="aCompany">Nome da empresa</label>
+        <input id="aCompany" type="text" required maxlength="60" placeholder="Ex.: Minha Loja"></div>
+      <div class="field"><label for="aEmail">E-mail</label>
+        <input id="aEmail" type="email" required autocomplete="email" placeholder="seu@email.com"></div>
+      <div class="field"><label for="aPass">Senha</label>
+        <input id="aPass" type="password" required minlength="6" autocomplete="new-password" placeholder="Mínimo de 6 caracteres"></div>
+      <button class="btn btn-gold" type="submit" id="adminBtn">Criar acesso do administrador</button>
+      <button class="btn btn-ghost" type="button" id="adminBack">Voltar para Entrar</button>
     </form>
     <p class="auth-note">Este arquivo salva cadastros, lançamentos e mensalidades só neste navegador, neste aparelho. Ele não sincroniza com outros aparelhos.</p>
   </div>
@@ -1787,23 +1803,61 @@
     $("navMensalidade").style.display = isAdmin ? "none" : "";
     $("qaMensalidade").style.display = isAdmin ? "none" : "";
   }
+  /* A tela pública é sempre Entrar / Criar conta normal. A configuração do
+     administrador não é uma aba: ela só abre pelo caminho discreto do dono,
+     com #configurar-adm no fim do link, e só enquanto ainda não existe
+     administrador neste navegador. Depois que o ADM é criado, esse caminho
+     nunca mais mostra a criação de ADM. */
+  function adminSetupRequested(){
+    return String(location.hash || "").replace(/\/$/, "") === "#configurar-adm";
+  }
+  function clearAdminHash(){
+    if (!adminSetupRequested()) return;
+    try { history.replaceState(null, "", location.pathname + location.search); }
+    catch(e){ try { location.hash = ""; } catch(e2){} }
+  }
   function updateAuthMode(){
-    var hasAdmin = !!adminUser();
-    $("tabRegister").textContent = hasAdmin ? "Criar cadastro" : "Configurar ADM";
-    $("registerBtn").textContent = hasAdmin ? "Criar minha conta" : "Criar acesso do administrador";
-    $("registerHint").textContent = hasAdmin
-      ? "Crie sua conta e coloque o nome da sua empresa. Seu financeiro fica separado do pessoal."
-      : "Primeiro acesso: cadastre seu nome, sua empresa, seu e-mail e crie sua senha de administrador. Só esse login abre o Painel ADM.";
+    $("tabRegister").textContent = "Criar conta";
+    $("registerBtn").textContent = "Criar minha conta";
+    $("registerHint").textContent =
+      "Crie sua conta e coloque o nome da sua empresa. Seu financeiro fica separado do pessoal.";
   }
   function showAuth(tab){
     document.body.classList.add("locked");
     updateAuthMode();
+    if (tab === "admin" && !adminUser()) {
+      $("authTabs").style.display = "none";
+      $("loginForm").style.display = "none";
+      $("registerForm").style.display = "none";
+      $("adminForm").style.display = "";
+      return;
+    }
     var login = tab !== "register";
+    $("authTabs").style.display = "";
+    $("adminForm").style.display = "none";
     $("loginForm").style.display = login ? "" : "none";
     $("registerForm").style.display = login ? "none" : "";
     $("tabLogin").classList.toggle("active", login);
     $("tabRegister").classList.toggle("active", !login);
   }
+  function showAuthForEntry(){
+    if (adminSetupRequested()) {
+      if (!adminUser()) { showAuth("admin"); return; }
+      clearAdminHash();
+      showAuth("login");
+      toast("O administrador já está configurado neste navegador. Entre com seu e-mail e senha.");
+      return;
+    }
+    showAuth("login");
+  }
+  window.addEventListener("hashchange", function(){
+    if (currentUser) {
+      if (adminSetupRequested() && !adminUser())
+        toast("Para configurar o administrador, primeiro saia da conta atual.");
+      return;
+    }
+    if (document.body.classList.contains("locked")) showAuthForEntry();
+  });
   function enterApp(user){
     currentUser = user;
     state = migrateWallet(db.data[user.id] || blankState());
@@ -1822,8 +1876,8 @@
     currentUser = null;
     state = blankState();
     try { localStorage.removeItem(SESSION_KEY); } catch(e){}
-    $("lPass").value = ""; $("rPass").value = "";
-    showAuth("login");
+    $("lPass").value = ""; $("rPass").value = ""; $("aPass").value = "";
+    showAuthForEntry();
     toast("Você saiu. Até logo!");
   }
   $("tabLogin").addEventListener("click", function(){ showAuth("login"); });
@@ -1836,20 +1890,53 @@
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast("Confira o e-mail informado."); return; }
     if (pass.length < 6) { toast("A senha precisa de pelo menos 6 caracteres."); return; }
     if (findUserByEmail(email)) { toast("Já existe uma conta com esse e-mail. Use Entrar."); return; }
-    var isAdmin = !adminUser();
+    /* Conta criada pela tela pública é sempre conta normal de cliente:
+       nunca vira administrador e nunca vê o Painel ADM. */
     var user = {
       id: uid(), name: name, company: company, email: email,
-      salt: uid(), role: isAdmin ? "admin" : "cliente", blocked: false,
+      salt: uid(), role: "cliente", blocked: false,
       createdAt: new Date().toISOString(), lastAccess: null,
-      sub: isAdmin ? null : defaultSub()
+      sub: defaultSub()
     };
     user.passHash = hashPass(pass, user.salt);
     db.users.push(user);
-    if (isAdmin && db.legacyData) { db.data[user.id] = db.legacyData; db.legacyData = null; }
     saveDB();
     $("rPass").value = "";
     enterApp(user);
-    toast(isAdmin ? "Administrador criado. Bem-vindo, " + name + "!" : "Conta criada. Você ganhou 7 dias de teste. Bem-vindo, " + name + "!");
+    toast("Conta criada. Você ganhou 7 dias de teste. Bem-vindo, " + name + "!");
+  });
+  $("adminBack").addEventListener("click", function(){
+    clearAdminHash();
+    showAuth("login");
+  });
+  $("adminForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    if (adminUser()) {
+      clearAdminHash();
+      showAuth("login");
+      toast("O administrador já está configurado neste navegador. Entre com seu e-mail e senha.");
+      return;
+    }
+    var name = $("aName").value.trim(), company = $("aCompany").value.trim();
+    var email = $("aEmail").value.trim().toLowerCase(), pass = $("aPass").value;
+    if (!name || !company) { toast("Preencha seu nome e o nome da empresa."); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast("Confira o e-mail informado."); return; }
+    if (pass.length < 6) { toast("A senha precisa de pelo menos 6 caracteres."); return; }
+    if (findUserByEmail(email)) { toast("Já existe uma conta com esse e-mail. Use outro e-mail para o administrador."); return; }
+    var user = {
+      id: uid(), name: name, company: company, email: email,
+      salt: uid(), role: "admin", blocked: false,
+      createdAt: new Date().toISOString(), lastAccess: null,
+      sub: null
+    };
+    user.passHash = hashPass(pass, user.salt);
+    db.users.push(user);
+    if (db.legacyData) { db.data[user.id] = db.legacyData; db.legacyData = null; }
+    saveDB();
+    $("aPass").value = "";
+    clearAdminHash();
+    enterApp(user);
+    toast("Administrador criado. Bem-vindo, " + name + "!");
   });
   $("loginForm").addEventListener("submit", function(ev){
     ev.preventDefault();
@@ -2179,8 +2266,14 @@
       .forEach(function(id){ var el = clone.querySelector("#" + id); if (el) el.innerHTML = ""; });
     clone.querySelectorAll(".overlay").forEach(function(o){ o.classList.remove("open"); });
     var lf = clone.querySelector("#loginForm"), rf = clone.querySelector("#registerForm");
+    var af = clone.querySelector("#adminForm"), at = clone.querySelector("#authTabs");
     if (lf) lf.style.display = "";
     if (rf) rf.style.display = "none";
+    if (af) af.style.display = "none";
+    if (at) at.style.display = "";
+    var ctl = clone.querySelector("#tabLogin"), ctr = clone.querySelector("#tabRegister");
+    if (ctl) ctl.classList.add("active");
+    if (ctr) { ctr.classList.remove("active"); ctr.textContent = "Criar conta"; }
     download("Grupo-Cabral.html", "<!doctype html>\n" + clone.outerHTML, "text/html;charset=utf-8");
     toast("HTML baixado. Abra o arquivo Grupo-Cabral.html no computador para usar.");
   });
@@ -2203,8 +2296,12 @@
     var sessionId = localStorage.getItem(SESSION_KEY);
     if (sessionId) sessionUser = findUser(sessionId);
   } catch(e){}
-  if (sessionUser && !sessionUser.blocked) enterApp(sessionUser);
-  else showAuth(adminUser() ? "login" : "register");
+  if (sessionUser && !sessionUser.blocked) {
+    enterApp(sessionUser);
+    if (adminSetupRequested() && !adminUser())
+      setTimeout(function(){ toast("Para configurar o administrador, primeiro saia da conta atual."); }, 400);
+  }
+  else showAuthForEntry();
   if (!storageOK) {
     setTimeout(function(){
       toast("Este navegador não deixou salvar os dados aqui. Use o backup para não perder nada.");
