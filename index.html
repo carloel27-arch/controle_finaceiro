@@ -475,6 +475,51 @@
   .adm-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
   .sub-hero{font-size:clamp(2rem,5vw,3rem);font-weight:850;line-height:1.1;margin:8px 0}
   @media (max-width:560px){.auth-card{padding:26px 20px}.adm-actions .btn{flex:1 1 44%}}
+
+  /* ---------- Escanear print de dívidas ---------- */
+  .scan-card{margin-bottom:18px;border-color:var(--gold-dim)}
+  .scan-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+  .scan-ico{width:54px;height:54px;flex:0 0 54px;border-radius:16px;display:grid;place-items:center;
+    background:linear-gradient(120deg,var(--btn-1),var(--btn-2) 60%,var(--btn-3));color:var(--on-accent)}
+  .scan-ico svg{width:27px;height:27px}
+  .scan-head .scan-txt{flex:1;min-width:220px}
+  .scan-head h2{font-size:1.18rem}
+  .scan-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .scan-actions .btn{flex:1 1 190px;padding:14px 16px}
+  .scan-note{color:var(--faint);font-size:.85rem;margin-top:12px;line-height:1.55}
+  .scan-paste{display:none;margin-top:16px}
+  .scan-paste.open{display:block}
+  .scan-paste textarea{width:100%;min-height:130px;background:var(--input-bg);border:1px solid var(--line2);
+    border-radius:12px;padding:12px 14px;font:inherit;color:inherit;resize:vertical}
+  .scan-paste textarea:focus{border-color:var(--gold);outline:none}
+  .scan-status{display:none;margin-top:16px}
+  .scan-status.open{display:block}
+  .scan-status .ss-txt{font-weight:700;color:var(--gold2);margin-bottom:8px}
+  .scan-preview{display:none;max-width:100%;max-height:260px;border-radius:14px;border:1px solid var(--line2);margin-top:14px}
+  .scan-preview.open{display:block}
+  .scan-wizard{display:none;margin-top:20px;border-top:1px dashed var(--line2);padding-top:20px}
+  .scan-wizard.open{display:block}
+  .scan-progress-txt{color:var(--muted);font-size:.9rem;font-weight:700;margin-bottom:8px}
+  .scan-question{font-size:1.08rem;font-weight:850;margin:20px 0 4px}
+  .scan-question-sub{color:var(--muted);font-size:.92rem;margin-bottom:14px}
+  .scan-kind{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .scan-kind button{border:1px solid var(--line2);background:var(--input-bg);border-radius:14px;padding:15px 10px;
+    font-weight:800;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.98rem}
+  .scan-kind button small{font-weight:600;font-size:.8rem;color:var(--faint);line-height:1.35}
+  .scan-kind button svg{width:22px;height:22px}
+  .scan-kind button.active{border-color:var(--gold);color:var(--gold2);background:var(--accent-soft)}
+  .scan-kind button.active small{color:var(--muted)}
+  .scan-nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .scan-nav .btn{flex:1 1 150px;padding:14px}
+  .scan-summary-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:13px 2px;border-bottom:1px solid var(--row-line)}
+  .scan-summary-row:last-child{border-bottom:0}
+  .scan-summary-row .info{flex:1;min-width:170px}
+  .scan-summary-row .desc{font-weight:700}
+  .scan-summary-row .meta{color:var(--faint);font-size:.85rem;margin-top:1px}
+  .scan-dup{margin-top:14px}
+  html[data-mode="mob"] .scan-kind{grid-template-columns:1fr}
+  html[data-mode="mob"] .scan-kind button{flex-direction:row;justify-content:flex-start;text-align:left;padding:14px 16px}
+  html[data-mode="mob"] .scan-actions .btn,html[data-mode="mob"] .scan-nav .btn{flex:1 1 100%}
   @media print{
     .side,.topbar .btn,.notice,.toast,.bottom-nav,.mobile-backup{display:none}
     body{background:#fff;color:#111}
@@ -675,6 +720,46 @@
     <section class="view" id="view-anotar">
       <h2 class="section-title">Anotar</h2>
       <p class="section-sub">Gasto, recebimento ou conta a pagar — em segundos, sem complicação.</p>
+
+      <div class="card scan-card" id="scanCard">
+        <div class="scan-head">
+          <div class="scan-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M3 12h18"/></svg></div>
+          <div class="scan-txt">
+            <h2>Escanear print de dívidas</h2>
+            <div class="hint">Mande o print da planilha, uma foto das suas dívidas ou o arquivo da planilha. O sistema lê, mostra o que reconheceu e pergunta dívida por dívida: é só este mês, todo mês ou parcelada? Nada é cadastrado antes de você conferir e confirmar.</div>
+          </div>
+        </div>
+        <div class="scan-actions">
+          <button class="btn btn-gold" type="button" id="btnScanImage">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
+            Enviar imagem ou foto</button>
+          <button class="btn" type="button" id="btnScanSheet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 15h18M9 4v16M15 4v16"/></svg>
+            Enviar planilha (Excel ou CSV)</button>
+          <button class="btn btn-ghost" type="button" id="btnScanPaste" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h4"/></svg>
+            Colar texto das dívidas</button>
+        </div>
+        <input type="file" id="scanImageInput" accept="image/*" hidden>
+        <input type="file" id="scanSheetInput" accept=".csv,.txt,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden>
+        <div class="scan-paste" id="scanPasteBox">
+          <div class="field">
+            <label for="scanPasteText">Cole aqui, uma dívida por linha</label>
+            <textarea id="scanPasteText" placeholder="Ex.:&#10;Aluguel 1.200,00 dia 10&#10;Cartão Nubank 850,50 15/01&#10;Financiamento moto 450,00 parcela 5/12 vence dia 20"></textarea>
+            <span class="help">Vale colar da planilha, do WhatsApp ou digitar. Se a leitura do print errar alguma coisa, o texto reconhecido aparece aqui para você corrigir.</span>
+          </div>
+          <button class="btn btn-gold mt" type="button" id="btnScanReadText" style="width:100%;padding:14px">Ler as dívidas do texto</button>
+        </div>
+        <img class="scan-preview" id="scanPreview" alt="Print enviado para leitura">
+        <div class="scan-status" id="scanStatus" role="status">
+          <div class="ss-txt" id="scanStatusText">Lendo…</div>
+          <div class="bar" style="margin-top:0"><div id="scanStatusBar" style="width:0%"></div></div>
+        </div>
+        <p class="scan-note">A leitura do print é feita aqui no seu aparelho. Para ler melhor, mande o print bem de frente, sem cortar os valores e os vencimentos. Na primeira leitura de print, o sistema baixa o leitor de imagem e pode demorar um pouco.</p>
+
+        <div class="scan-wizard" id="scanWizard"></div>
+      </div>
+
       <div class="grid grid-hero">
         <form class="card" id="addForm" autocomplete="off">
           <div class="type-seg" id="typeSeg" role="group" aria-label="Tipo de lançamento">
@@ -2214,6 +2299,521 @@
     toast(days + " dias extras para " + admTarget.name + ". Novo vencimento: " + fmtDate(admTarget.sub.dueDate) + ".");
   });
 
+  /* ---------- escanear print / planilha de dívidas ---------- */
+  var scanItems = [], scanIndex = 0, scanStage = "item", scanBusy = false, scanPreviewUrl = null;
+  var loadedLibs = {};
+  function loadLib(src, globalName){
+    if (window[globalName]) return Promise.resolve(window[globalName]);
+    if (loadedLibs[src]) return loadedLibs[src];
+    loadedLibs[src] = new Promise(function(resolve, reject){
+      var s = document.createElement("script");
+      s.src = src; s.async = true; s.setAttribute("data-scan-lib", "1");
+      s.onload = function(){ window[globalName] ? resolve(window[globalName]) : reject(new Error("lib")); };
+      s.onerror = function(){ delete loadedLibs[src]; reject(new Error("lib")); };
+      document.head.appendChild(s);
+    });
+    return loadedLibs[src];
+  }
+  function setScanStatus(text, pct){
+    var box = $("scanStatus");
+    if (!text) { box.classList.remove("open"); return; }
+    box.classList.add("open");
+    $("scanStatusText").textContent = text;
+    $("scanStatusBar").style.width = Math.max(0, Math.min(100, pct || 0)) + "%";
+  }
+  function setScanBusy(busy){
+    scanBusy = busy;
+    ["btnScanImage","btnScanSheet","btnScanReadText"].forEach(function(id){ $(id).disabled = busy; });
+  }
+  function semAcento(s){
+    return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+  function guessCat(desc, wallet){
+    var d = semAcento(desc);
+    var rules = wallet === "empresa" ? [
+      [/fornecedor|distribuidora|atacado/, "Fornecedor"],
+      [/insumo|mercado|alimento|bebida|carne|queijo|pao/, "Insumos"],
+      [/funcionario|salario|equipe|motoboy|entregador/, "Funcionários"],
+      [/entrega|combustivel|gasolina|ifood/, "Entrega"],
+      [/aluguel|loja|energia|luz|agua|internet/, "Loja"],
+      [/imposto|taxa|simples|das\b/, "Impostos e taxas"],
+      [/equipamento|freezer|geladeira|fogao|maquina/, "Equipamentos"],
+      [/marketing|anuncio|instagram/, "Marketing"]
+    ] : [
+      [/aluguel|condominio|prestacao da casa|financiamento.*(casa|imovel)/, "Moradia"],
+      [/luz|energia|agua|internet|telefone|celular|gas\b/, "Contas da casa"],
+      [/mercado|supermercado|feira/, "Mercado"],
+      [/combustivel|gasolina|onibus|uber|carro|moto/, "Transporte"],
+      [/plano de saude|farmacia|medico|dentista/, "Saúde"],
+      [/escola|faculdade|curso|familia|filho/, "Família"],
+      [/roupa|calcado|tenis/, "Roupas"],
+      [/streaming|netflix|spotify|lazer|academia/, "Lazer"]
+    ];
+    for (var i = 0; i < rules.length; i++) if (rules[i][0].test(d)) return rules[i][1];
+    return "Outros";
+  }
+  function defaultScanWallet(){
+    return walletFilter === "empresa" ? "empresa" : "pessoal";
+  }
+  function makeScanItem(desc, amount, due, installments, kindHint){
+    var wallet = defaultScanWallet();
+    desc = String(desc||"").trim().replace(/\s+/g, " ");
+    if (desc) desc = desc.charAt(0).toUpperCase() + desc.slice(1);
+    var dup = state.bills.some(function(b){
+      return semAcento(b.desc) === semAcento(desc) && Math.abs(b.amount - amount) < 0.005;
+    });
+    return {
+      desc: desc, amount: amount, due: due || todayStr, wallet: wallet,
+      cat: guessCat(desc, wallet),
+      kind: kindHint || (installments > 1 ? "parcelada" : null),
+      installments: installments > 1 ? installments : 12,
+      skip: false, dup: dup
+    };
+  }
+  function parseDebtLine(rawLine){
+    var line = String(rawLine||"").replace(/\u00a0/g, " ")
+      .replace(/\bRS\s*(?=\d)/g, "R$ ")
+      .replace(/(\d)\.(\d{3})\.(\d{2})\b/g, "$1.$2,$3").trim();
+    if (!line) return null;
+    var work = " " + line + " ";
+    var due = null, installments = 1, kindHint = null;
+
+    var iso = work.match(/\b(20\d{2})-(\d{2})-(\d{2})\b/);
+    if (iso) { due = iso[1] + "-" + iso[2] + "-" + iso[3]; work = work.replace(iso[0], " "); }
+    if (!due) {
+      var dm = work.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/);
+      /* dd/mm com ano, ou dd/mm sozinho quando nao parece parcela (mes <= 12 e vem depois de vence/em/no dia ou no fim) */
+      if (dm && Number(dm[2]) >= 1 && Number(dm[2]) <= 12 && Number(dm[1]) >= 1 && Number(dm[1]) <= 31
+          && (dm[3] || /(vence|vencimento|dia|em)\s*$/i.test(work.slice(0, dm.index)) || dm.index > work.length - 14)) {
+        var year = dm[3] ? Number(dm[3]) : today.getFullYear();
+        if (year < 100) year += 2000;
+        due = year + "-" + pad(Number(dm[2])) + "-" + pad(Number(dm[1]));
+        /* Sem ano e muito no passado (ex.: 15/01 lido em dezembro): é o ano que vem. */
+        if (!dm[3] && diffDays(due, todayStr) > 62) due = (year + 1) + due.slice(4);
+        work = work.replace(dm[0], " ");
+      }
+    }
+    var parc = work.match(/\b(?:parcela\s*)?(\d{1,2})\s*\/\s*(\d{1,2})\b/i);
+    if (parc && Number(parc[2]) > 1 && Number(parc[1]) <= Number(parc[2])) {
+      installments = Math.max(1, Number(parc[2]) - Number(parc[1]) + 1);
+      kindHint = "parcelada";
+      work = work.replace(parc[0], " ");
+    } else {
+      var vezes = work.match(/\b(\d{1,2})\s*x\b/i);
+      if (vezes && Number(vezes[1]) > 1) {
+        installments = Number(vezes[1]); kindHint = "parcelada";
+        work = work.replace(vezes[0], " ");
+      }
+    }
+    if (/\b(fixa|fixo|mensal|todo mes|todos os meses|assinatura)\b/i.test(semAcento(work))) kindHint = kindHint || "fixa";
+
+    if (!due) {
+      var dia = work.match(/\bdia\s*(\d{1,2})\b/i);
+      if (dia && Number(dia[1]) >= 1 && Number(dia[1]) <= 31) {
+        due = todayStr.slice(0,7) + "-" + pad(Math.min(Number(dia[1]), daysInMonth(todayStr.slice(0,7))));
+        work = work.replace(dia[0], " ");
+      }
+    }
+
+    var moneyRe = /(?:R\$\s*)?(\d{1,3}(?:\.\d{3})+(?:,\d{2})?|\d+,\d{2}|\d+\.\d{2})/g;
+    var matches = [], m;
+    while ((m = moneyRe.exec(work)) !== null) matches.push(m);
+    var amount = NaN, amountToken = "";
+    if (matches.length) {
+      var last = matches[matches.length - 1];
+      amount = parseMoney(last[1]); amountToken = last[0];
+    } else {
+      var intRe = /(?:R\$\s*)(\d[\d.]*)/g, ints = [];
+      while ((m = intRe.exec(work)) !== null) ints.push(m);
+      if (!ints.length) {
+        var tail = work.match(/(\d{2,}(?:\.\d{3})*)\s*$/);
+        if (tail) ints.push(tail);
+      }
+      if (ints.length) { amount = parseMoney(ints[ints.length-1][1]); amountToken = ints[ints.length-1][0]; }
+    }
+    if (!(amount > 0)) return null;
+
+    var desc = work.replace(amountToken, " ")
+      .replace(/R\$/gi, " ")
+      .replace(/\b(vencimento|vence|venc\.?|valor|parcela|parcelas|fixa|fixo|mensal|todo mes|todos os meses)\b/gi, " ")
+      .replace(/[|;:•·\-–—_]+/g, " ")
+      .replace(/^\s*\d{1,3}[.)]\s*/, " ")
+      .replace(/\s+/g, " ").trim();
+    var dNorm = semAcento(desc);
+    if (desc.length < 2 || /^(total|subtotal|soma|descricao|valor|vencimento|conta|divida|nome|item)$/.test(dNorm)) return null;
+    if (!/[a-zA-ZÀ-ÿ]{2,}/.test(desc)) return null;
+    return makeScanItem(desc.slice(0, 80), Math.round(amount*100)/100, due, installments, kindHint);
+  }
+  function parseDebtText(text){
+    var items = [];
+    String(text||"").split(/\r?\n/).forEach(function(line){
+      var item = parseDebtLine(line);
+      if (item) items.push(item);
+    });
+    return items;
+  }
+  function parseCsvRows(text){
+    var firstLine = String(text||"").split(/\r?\n/)[0] || "";
+    var counts = { ";": (firstLine.match(/;/g)||[]).length, "\t": (firstLine.match(/\t/g)||[]).length, ",": (firstLine.match(/,/g)||[]).length };
+    var delim = counts[";"] >= counts["\t"] && counts[";"] >= counts[","] ? ";" : (counts["\t"] >= counts[","] ? "\t" : ",");
+    var rows = [], row = [], cell = "", quoted = false, src = String(text||"");
+    for (var i = 0; i < src.length; i++) {
+      var ch = src[i];
+      if (quoted) {
+        if (ch === '"') { if (src[i+1] === '"') { cell += '"'; i++; } else quoted = false; }
+        else cell += ch;
+      } else if (ch === '"') quoted = true;
+      else if (ch === delim) { row.push(cell); cell = ""; }
+      else if (ch === "\n" || ch === "\r") {
+        if (ch === "\r" && src[i+1] === "\n") i++;
+        row.push(cell); cell = ""; rows.push(row); row = [];
+      } else cell += ch;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows.filter(function(r){ return r.some(function(c){ return String(c).trim(); }); });
+  }
+  function cellDate(value){
+    if (value === null || value === undefined || value === "") return null;
+    if (typeof value === "number" && value > 20000 && value < 80000) {
+      var d = new Date(Math.round((value - 25569) * 864e5));
+      return dateStr(new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+    }
+    var s = String(value).trim();
+    var iso = s.match(/^(20\d{2})-(\d{2})-(\d{2})/);
+    if (iso) return iso[1] + "-" + iso[2] + "-" + iso[3];
+    var dm = s.match(/^(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?$/);
+    if (dm) {
+      var year = dm[3] ? Number(dm[3]) : today.getFullYear();
+      if (year < 100) year += 2000;
+      var result = year + "-" + pad(Number(dm[2])) + "-" + pad(Number(dm[1]));
+      if (!dm[3] && diffDays(result, todayStr) > 62) result = (year + 1) + result.slice(4);
+      return result;
+    }
+    if (/^\d{1,2}$/.test(s) && Number(s) >= 1 && Number(s) <= 31)
+      return todayStr.slice(0,7) + "-" + pad(Math.min(Number(s), daysInMonth(todayStr.slice(0,7))));
+    return null;
+  }
+  function parseSheetRows(rows){
+    if (!rows || !rows.length) return [];
+    var headerIdx = -1, cols = {};
+    for (var r = 0; r < Math.min(rows.length, 8); r++) {
+      var found = {};
+      rows[r].forEach(function(cell, c){
+        var h = semAcento(cell).trim();
+        if (/^(descricao|nome|divida|conta|item|historico|lancamento|credor)$/.test(h)) found.desc = c;
+        else if (/^(valor|montante|preco|valor da parcela|parcela \(r\$\)|valor \(r\$\))$/.test(h)) found.amount = c;
+        else if (/^(vencimento|data|vence|dia|data de vencimento)$/.test(h)) found.due = c;
+        else if (/^(parcelas|parcela|meses|qtd|quantidade|vezes)$/.test(h)) found.installments = c;
+        else if (/^(tipo|recorrencia|frequencia)$/.test(h)) found.kind = c;
+      });
+      if (found.desc !== undefined && found.amount !== undefined) { headerIdx = r; cols = found; break; }
+    }
+    var items = [];
+    if (headerIdx >= 0) {
+      rows.slice(headerIdx + 1).forEach(function(row){
+        var desc = String(row[cols.desc] == null ? "" : row[cols.desc]).trim();
+        var rawAmount = row[cols.amount];
+        var amount = typeof rawAmount === "number" ? rawAmount : parseMoney(rawAmount);
+        if (!desc || !(amount > 0) || /^(total|subtotal|soma)$/i.test(semAcento(desc))) return;
+        var installments = 1, kindHint = null;
+        if (cols.installments !== undefined) {
+          var rawInst = String(row[cols.installments] == null ? "" : row[cols.installments]).trim();
+          var pm = rawInst.match(/^(\d{1,2})\s*\/\s*(\d{1,2})$/);
+          if (pm) { installments = Math.max(1, Number(pm[2]) - Number(pm[1]) + 1); kindHint = "parcelada"; }
+          else if (Number(rawInst) > 1) { installments = Number(rawInst); kindHint = "parcelada"; }
+        }
+        if (cols.kind !== undefined) {
+          var k = semAcento(row[cols.kind]);
+          if (/fix|mensal|todo/.test(k)) kindHint = "fixa";
+          else if (/parcel/.test(k)) kindHint = "parcelada";
+          else if (/unica|este mes|so/.test(k)) kindHint = "unica";
+        }
+        items.push(makeScanItem(desc.slice(0,80), Math.round(amount*100)/100,
+          cols.due !== undefined ? cellDate(row[cols.due]) : null, installments, kindHint));
+      });
+      return items;
+    }
+    rows.forEach(function(row){
+      var line = row.map(function(cell){
+        if (typeof cell === "number" && !Number.isInteger(cell)) return cell.toFixed(2).replace(".", ",");
+        return String(cell == null ? "" : cell);
+      }).join(" | ");
+      var item = parseDebtLine(line);
+      if (item) items.push(item);
+    });
+    return items;
+  }
+  function startScanReview(items, recognizedText){
+    if (!items.length) {
+      $("scanPasteBox").classList.add("open");
+      $("btnScanPaste").setAttribute("aria-expanded", "true");
+      if (recognizedText) $("scanPasteText").value = recognizedText;
+      toast("Não reconheci nenhuma dívida com valor. Confira o texto abaixo, corrija e toque em “Ler as dívidas do texto”.");
+      $("scanPasteText").focus();
+      return;
+    }
+    scanItems = items; scanIndex = 0; scanStage = "item";
+    renderScanWizard();
+    toast(items.length === 1 ? "Reconheci 1 dívida. Confira antes de cadastrar."
+      : "Reconheci " + items.length + " dívidas. Confira uma por uma antes de cadastrar.");
+    $("scanWizard").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function scanKindLabel(item){
+    if (item.kind === "fixa") return "Todo mês (fixa)";
+    if (item.kind === "parcelada") return "Parcelada em " + item.installments + "x";
+    if (item.kind === "unica") return "Só neste mês";
+    return "A conferir";
+  }
+  function readScanForm(){
+    var item = scanItems[scanIndex];
+    if (!item || scanStage !== "item" || !$("scanDesc")) return item;
+    item.desc = $("scanDesc").value.trim();
+    item.amount = parseMoney($("scanAmount").value);
+    if ($("scanDue").value) item.due = $("scanDue").value;
+    item.wallet = $("scanWallet").value;
+    item.cat = $("scanCat").value;
+    if (item.kind === "parcelada" && $("scanInstall"))
+      item.installments = Math.max(2, Math.min(72, Number($("scanInstall").value) || 2));
+    return item;
+  }
+  function scanItemValid(item){
+    if (!item.desc) { toast("Escreva o nome dessa dívida."); return false; }
+    if (!(item.amount > 0)) { toast("Confira o valor de “" + item.desc + "”."); return false; }
+    if (!item.due) { toast("Informe o vencimento de “" + item.desc + "”."); return false; }
+    if (!item.kind) { toast("Responda: “" + item.desc + "” é só este mês, todo mês ou parcelada?"); return false; }
+    return true;
+  }
+  function renderScanWizard(){
+    var box = $("scanWizard");
+    if (!scanItems.length) { box.classList.remove("open"); box.innerHTML = ""; return; }
+    box.classList.add("open");
+    if (scanStage === "summary") {
+      var chosen = scanItems.filter(function(i){ return !i.skip; });
+      var totalMes = chosen.reduce(function(sum, i){ return sum + i.amount; }, 0);
+      box.innerHTML =
+        '<div class="scan-progress-txt">Resumo — confira antes de cadastrar</div>'
+        + '<div class="bar" style="margin:0 0 6px"><div style="width:100%"></div></div>'
+        + (chosen.length
+          ? '<p class="scan-question-sub" style="margin-top:14px">' + chosen.length
+            + (chosen.length === 1 ? " dívida será cadastrada" : " dívidas serão cadastradas")
+            + ' nas Contas, somando <strong style="color:var(--text)">' + fmt(totalMes) + '</strong> no primeiro vencimento de cada uma.</p>'
+            + chosen.map(function(item){
+                var idx = scanItems.indexOf(item);
+                return '<div class="scan-summary-row"><div class="info"><div class="desc">' + esc(item.desc) + '</div>'
+                  + '<div class="meta">' + scanKindLabel(item) + ' · vence ' + fmtDate(item.due)
+                  + ' · ' + esc(item.cat) + ' · ' + esc(walletName(item.wallet)) + '</div></div>'
+                  + '<div class="amount">' + fmt(item.amount) + '</div>'
+                  + '<button class="btn btn-sm btn-ghost" type="button" data-scan-edit="' + idx + '">Editar</button>'
+                  + '<button class="btn btn-sm btn-danger" type="button" data-scan-remove="' + idx + '">Não cadastrar</button></div>';
+              }).join("")
+          : '<div class="empty"><div class="big">Nenhuma dívida para cadastrar</div><p>Você pulou todas. Volte para conferir de novo ou cancele a leitura.</p></div>')
+        + '<div class="scan-nav">'
+        + '<button class="btn btn-ghost" type="button" id="scanBackSummary">Voltar e conferir</button>'
+        + '<button class="btn" type="button" id="scanAddManual">Adicionar outra dívida</button>'
+        + '<button class="btn btn-gold" type="button" id="scanConfirm"' + (chosen.length ? "" : " disabled") + '>'
+        + (chosen.length === 1 ? "Cadastrar 1 dívida nas Contas" : "Cadastrar " + chosen.length + " dívidas nas Contas") + '</button>'
+        + '<button class="btn btn-ghost" type="button" id="scanCancel">Cancelar leitura</button>'
+        + '</div>';
+      return;
+    }
+    var item = scanItems[scanIndex];
+    var pct = Math.round((scanIndex + 1) / scanItems.length * 100);
+    box.innerHTML =
+      '<div class="scan-progress-txt">Dívida ' + (scanIndex + 1) + ' de ' + scanItems.length + ' — confira o que foi reconhecido</div>'
+      + '<div class="bar" style="margin:0"><div style="width:' + pct + '%"></div></div>'
+      + (item.dup ? '<div class="banner warn scan-dup"><strong>Atenção:</strong> já existe uma conta parecida (“' + esc(item.desc) + '”, ' + fmt(item.amount) + '). Se for a mesma, toque em “Não cadastrar esta”.</div>' : '')
+      + '<div class="form-grid mt">'
+      + '<div class="field full"><label for="scanDesc">Nome da dívida</label><input id="scanDesc" type="text" maxlength="80" value="' + esc(item.desc) + '"></div>'
+      + '<div class="field"><label for="scanAmount">Valor (R$)</label><input id="scanAmount" type="text" inputmode="decimal" value="'
+      + (item.amount > 0 ? item.amount.toLocaleString("pt-BR",{minimumFractionDigits:2}) : "") + '">'
+      + '<span class="help">Se for parcelada, é o valor de cada parcela.</span></div>'
+      + '<div class="field"><label for="scanDue">Vencimento</label><input id="scanDue" type="date" value="' + esc(item.due) + '">'
+      + '<span class="help">O próximo vencimento dessa dívida.</span></div>'
+      + '<div class="field"><label for="scanWallet">Carteira</label><select id="scanWallet">'
+      + '<option value="pessoal"' + (item.wallet === "pessoal" ? " selected" : "") + '>Pessoal</option>'
+      + '<option value="empresa"' + (item.wallet === "empresa" ? " selected" : "") + '>' + esc(companyName()) + '</option></select></div>'
+      + '<div class="field"><label for="scanCat">Categoria</label><select id="scanCat"></select></div>'
+      + '</div>'
+      + '<div class="scan-question">“' + esc(item.desc || "Essa dívida") + '” — como ela vai ser?</div>'
+      + '<div class="scan-question-sub">Escolha para o sistema saber por quantos meses ela continua.</div>'
+      + '<div class="scan-kind" role="group" aria-label="Como essa dívida vai ser">'
+      + '<button type="button" data-scan-kind="unica" class="' + (item.kind === "unica" ? "active" : "") + '" aria-pressed="' + (item.kind === "unica") + '">'
+      + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg>Só este mês<small>Aparece uma vez e acaba</small></button>'
+      + '<button type="button" data-scan-kind="fixa" class="' + (item.kind === "fixa" ? "active" : "") + '" aria-pressed="' + (item.kind === "fixa") + '">'
+      + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>Todo mês<small>Conta fixa, repete todo mês</small></button>'
+      + '<button type="button" data-scan-kind="parcelada" class="' + (item.kind === "parcelada" ? "active" : "") + '" aria-pressed="' + (item.kind === "parcelada") + '">'
+      + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Parcelada<small>Continua por alguns meses</small></button>'
+      + '</div>'
+      + (item.kind === "parcelada"
+          ? '<div class="field mt" style="max-width:320px"><label for="scanInstall">Quantas parcelas faltam?</label>'
+            + '<input id="scanInstall" type="number" min="2" max="72" value="' + item.installments + '">'
+            + '<span class="help">Contando a parcela deste vencimento. Ex.: se faltam 8 parcelas de ' + fmt(item.amount || 0) + ', coloque 8.</span></div>'
+          : '')
+      + (scanIndex < scanItems.length - 1
+          ? '<button class="btn btn-ghost btn-sm mt" type="button" id="scanApplyRest">Usar esta resposta nas próximas dívidas também</button>' : '')
+      + '<div class="scan-nav">'
+      + (scanIndex > 0 ? '<button class="btn btn-ghost" type="button" id="scanPrev">Voltar</button>' : '')
+      + '<button class="btn btn-danger" type="button" id="scanSkip">Não cadastrar esta</button>'
+      + '<button class="btn btn-gold" type="button" id="scanNext">'
+      + (scanIndex < scanItems.length - 1 ? "Próxima dívida" : "Ver resumo e confirmar") + '</button>'
+      + '</div>';
+    fillCats($("scanCat"), "out", item.wallet, item.cat);
+    $("scanWallet").addEventListener("change", function(){
+      readScanForm();
+      var cats = CATS["out_" + item.wallet];
+      if (cats.indexOf(item.cat) === -1) item.cat = guessCat(item.desc, item.wallet);
+      renderScanWizard();
+    });
+  }
+  function clearScan(){
+    scanItems = []; scanIndex = 0; scanStage = "item";
+    renderScanWizard();
+  }
+  $("scanWizard").addEventListener("click", function(ev){
+    var kindBtn = ev.target.closest("[data-scan-kind]");
+    if (kindBtn) { readScanForm(); scanItems[scanIndex].kind = kindBtn.dataset.scanKind; renderScanWizard(); return; }
+    var editBtn = ev.target.closest("[data-scan-edit]");
+    if (editBtn) { scanIndex = Number(editBtn.dataset.scanEdit); scanStage = "item"; renderScanWizard(); return; }
+    var removeBtn = ev.target.closest("[data-scan-remove]");
+    if (removeBtn) { scanItems[Number(removeBtn.dataset.scanRemove)].skip = true; renderScanWizard(); return; }
+    var id = ev.target.closest("button") && ev.target.closest("button").id;
+    if (id === "scanNext") {
+      var item = readScanForm();
+      if (!scanItemValid(item)) return;
+      item.skip = false;
+      if (scanIndex < scanItems.length - 1) scanIndex++; else scanStage = "summary";
+      renderScanWizard();
+      $("scanWizard").scrollIntoView({ behavior: "smooth", block: "start" });
+    } else if (id === "scanPrev") {
+      readScanForm(); scanIndex--; renderScanWizard();
+    } else if (id === "scanSkip") {
+      readScanForm(); scanItems[scanIndex].skip = true;
+      if (scanIndex < scanItems.length - 1) scanIndex++; else scanStage = "summary";
+      renderScanWizard();
+    } else if (id === "scanApplyRest") {
+      var current = readScanForm();
+      if (!scanItemValid(current)) return;
+      for (var i = scanIndex + 1; i < scanItems.length; i++) {
+        if (!scanItems[i].skip) {
+          scanItems[i].kind = current.kind;
+          if (current.kind === "parcelada") scanItems[i].installments = current.installments;
+        }
+      }
+      toast("Resposta aplicada às próximas dívidas. Você ainda confere cada uma.");
+      if (scanIndex < scanItems.length - 1) scanIndex++;
+      renderScanWizard();
+    } else if (id === "scanBackSummary") {
+      scanStage = "item"; scanIndex = 0; renderScanWizard();
+    } else if (id === "scanAddManual") {
+      scanItems.push(makeScanItem("", 0, todayStr, 1, null));
+      scanIndex = scanItems.length - 1; scanStage = "item"; renderScanWizard();
+      $("scanDesc").focus();
+    } else if (id === "scanCancel") {
+      askConfirm("Cancelar a leitura?", "As dívidas reconhecidas serão descartadas e nada será cadastrado.", function(){
+        clearScan(); toast("Leitura cancelada. Nada foi cadastrado.");
+      });
+    } else if (id === "scanConfirm") {
+      var chosen = scanItems.filter(function(i){ return !i.skip; });
+      if (!chosen.length) return;
+      chosen.forEach(function(i){
+        state.bills.push({
+          id: uid(), desc: i.desc, amount: Math.round(i.amount*100)/100, cat: i.cat, wallet: i.wallet,
+          kind: i.kind, installments: i.kind === "parcelada" ? i.installments : 1,
+          start: i.due.slice(0,7), dueDay: Number(i.due.slice(8,10)), paid: {}
+        });
+      });
+      var firstMonth = chosen.map(function(i){ return i.due.slice(0,7); }).sort()[0];
+      viewMonth = chosen.some(function(i){ return i.due.slice(0,7) === todayStr.slice(0,7); })
+        ? todayStr.slice(0,7) : firstMonth;
+      save(); render(); clearScan();
+      $("scanPreview").classList.remove("open");
+      goto("contas");
+      toast(chosen.length === 1 ? "1 dívida cadastrada nas Contas."
+        : chosen.length + " dívidas cadastradas nas Contas.");
+    }
+  });
+  $("btnScanPaste").addEventListener("click", function(){
+    var box = $("scanPasteBox"), open = !box.classList.contains("open");
+    box.classList.toggle("open", open);
+    this.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) $("scanPasteText").focus();
+  });
+  $("btnScanReadText").addEventListener("click", function(){
+    var text = $("scanPasteText").value;
+    if (!text.trim()) { toast("Cole o texto das dívidas primeiro."); return; }
+    startScanReview(parseDebtText(text), text);
+  });
+  $("btnScanImage").addEventListener("click", function(){ $("scanImageInput").click(); });
+  $("btnScanSheet").addEventListener("click", function(){ $("scanSheetInput").click(); });
+  $("scanImageInput").addEventListener("change", function(){
+    var file = this.files && this.files[0];
+    this.value = "";
+    if (!file || scanBusy) return;
+    if (scanPreviewUrl) URL.revokeObjectURL(scanPreviewUrl);
+    scanPreviewUrl = URL.createObjectURL(file);
+    var preview = $("scanPreview");
+    preview.src = scanPreviewUrl;
+    preview.classList.add("open");
+    setScanBusy(true);
+    setScanStatus("Preparando a leitura do print…", 4);
+    loadLib("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js", "Tesseract")
+      .then(function(Tesseract){
+        return Tesseract.recognize(file, "por", {
+          logger: function(m){
+            if (m.status === "recognizing text")
+              setScanStatus("Lendo o print… " + Math.round((m.progress || 0) * 100) + "%", 10 + (m.progress || 0) * 90);
+            else setScanStatus("Preparando a leitura do print…", 8);
+          }
+        });
+      })
+      .then(function(result){
+        setScanStatus("", 0); setScanBusy(false);
+        var text = result && result.data ? result.data.text : "";
+        startScanReview(parseDebtText(text), text);
+      })
+      .catch(function(){
+        setScanStatus("", 0); setScanBusy(false);
+        $("scanPasteBox").classList.add("open");
+        toast("Não consegui ler esse print aqui. Confira a internet, tente uma foto mais nítida ou cole o texto das dívidas abaixo.");
+      });
+  });
+  $("scanSheetInput").addEventListener("change", function(){
+    var file = this.files && this.files[0];
+    this.value = "";
+    if (!file || scanBusy) return;
+    var name = file.name.toLowerCase();
+    setScanBusy(true);
+    setScanStatus("Lendo a planilha…", 30);
+    var done = function(items, text){
+      setScanStatus("", 0); setScanBusy(false);
+      startScanReview(items, text || "");
+    };
+    var fail = function(){
+      setScanStatus("", 0); setScanBusy(false);
+      toast("Não consegui ler esse arquivo. Tente salvar a planilha como Excel (.xlsx) ou CSV, ou mande um print dela.");
+    };
+    if (/\.(xlsx|xls)$/.test(name)) {
+      loadLib("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js", "XLSX")
+        .then(function(XLSX){
+          return file.arrayBuffer().then(function(buf){
+            var wb = XLSX.read(buf, { type: "array" });
+            var items = [];
+            wb.SheetNames.forEach(function(sheetName){
+              var rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, raw: true });
+              items = items.concat(parseSheetRows(rows));
+            });
+            done(items);
+          });
+        }).catch(fail);
+    } else {
+      file.arrayBuffer().then(function(buf){
+        var text = new TextDecoder("utf-8").decode(buf);
+        if (text.indexOf("\uFFFD") > -1) text = new TextDecoder("windows-1252").decode(buf);
+        done(parseSheetRows(parseCsvRows(text)), text);
+      }).catch(fail);
+    }
+  });
+
   /* ---------- backup / importar / baixar HTML ---------- */
   function download(filename, content, type){
     var blob = new Blob([content], {type: type});
@@ -2265,8 +2865,18 @@
     if (cbody) cbody.classList.add("locked");
     clone.querySelectorAll("input").forEach(function(inp){ inp.removeAttribute("value"); if (inp.type !== "file") inp.value = ""; });
     ["alertRows","homeChart","recentRows","billRows","entryRows","catChart","walletStats","monthsChart",
-     "admStats","admUsers","subCard","subPayments","contaInfo","sideUserName","sideUserMeta","subBanner"]
-      .forEach(function(id){ var el = clone.querySelector("#" + id); if (el) el.innerHTML = ""; });
+     "admStats","admUsers","subCard","subPayments","contaInfo","sideUserName","sideUserMeta","subBanner",
+     "scanWizard"]
+      .forEach(function(id){ var el = clone.querySelector("#" + id); if (el) { el.innerHTML = ""; el.classList.remove("open"); } });
+    clone.querySelectorAll("[data-scan-lib]").forEach(function(s){ s.remove(); });
+    var sp = clone.querySelector("#scanPreview");
+    if (sp) { sp.removeAttribute("src"); sp.classList.remove("open"); }
+    var spt = clone.querySelector("#scanPasteText");
+    if (spt) spt.value = "";
+    var spb = clone.querySelector("#scanPasteBox");
+    if (spb) spb.classList.remove("open");
+    var sst = clone.querySelector("#scanStatus");
+    if (sst) sst.classList.remove("open");
     clone.querySelectorAll(".overlay").forEach(function(o){ o.classList.remove("open"); });
     var lf = clone.querySelector("#loginForm"), rf = clone.querySelector("#registerForm");
     var af = clone.querySelector("#adminForm"), at = clone.querySelector("#authTabs");
