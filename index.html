@@ -1060,12 +1060,20 @@
   .div-sum.bad strong{color:var(--red)}
   .div-warn{display:none;margin-top:14px}
   .div-warn.open{display:block}
-  .div-cat{display:grid;grid-template-columns:58px 1fr 96px 44px;gap:10px;align-items:center;
+  .div-cat{display:grid;grid-template-columns:58px 1fr 96px minmax(168px,auto) 44px;gap:10px;align-items:center;
+    grid-template-areas:"emoji nome pct destino remover";
     padding:10px 0;border-bottom:1px solid var(--row-line)}
   .div-cat:last-of-type{border-bottom:0}
-  .div-cat input{background:var(--input-bg);border:1px solid var(--line2);border-radius:12px;
+  .div-cat .div-emoji{grid-area:emoji}
+  .div-cat .div-name{grid-area:nome}
+  .div-cat .div-pct-wrap{grid-area:pct}
+  .div-cat .icon-btn{grid-area:remover}
+  .div-cat input,.div-cat select{background:var(--input-bg);border:1px solid var(--line2);border-radius:12px;
     padding:11px 12px;width:100%;min-height:50px;font-size:1.02rem}
-  .div-cat input:focus{border-color:var(--gold);outline:none}
+  .div-cat input:focus,.div-cat select:focus{border-color:var(--gold);outline:none}
+  .div-dest{grid-area:destino;display:flex;align-items:center;gap:8px;min-width:0}
+  .div-dest>span{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .div-dest select{flex:1;min-width:0;font-weight:700}
   .div-cat .div-emoji{text-align:center;font-size:1.3rem;padding:8px 4px}
   .div-pct-wrap{position:relative}
   .div-cat .div-pct-wrap input{padding-right:30px;text-align:right;font-weight:800}
@@ -1080,6 +1088,10 @@
   .div-line-top{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
   .div-line-name{font-weight:700;min-width:0;overflow-wrap:anywhere}
   .div-line-name .pct{color:var(--muted);font-weight:600;white-space:nowrap}
+  .div-line-dest{display:inline-block;margin-top:5px;padding:2px 10px;border-radius:99px;
+    background:var(--accent-soft);color:var(--gold2);font-size:.76rem;font-weight:800;letter-spacing:.02em}
+  .div-dest-summary{color:var(--muted);font-size:.9rem;margin-top:10px;line-height:1.55}
+  .div-dest-summary strong{color:var(--text)}
   .div-line-amt{font-weight:850;font-size:1.08rem;white-space:nowrap;color:var(--gold2)}
   .div-line-bar{height:6px;border-radius:99px;background:var(--track);overflow:hidden;margin-top:8px}
   .div-line-bar>div{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold-dim),var(--gold2));transition:width .35s ease}
@@ -1100,8 +1112,9 @@
   html[data-mode="mob"] .div-result-card{position:static}
   html[data-mode="mob"] .div-top-fields{grid-template-columns:1.25fr 1fr;gap:10px}
   html[data-mode="mob"] .div-amount input{font-size:1.2rem}
-  html[data-mode="mob"] .div-cat{grid-template-columns:52px 1fr 84px 42px;gap:8px}
-  html[data-mode="mob"] .div-cat input{padding:10px;min-height:52px}
+  html[data-mode="mob"] .div-cat{grid-template-columns:52px 1fr 84px 42px;gap:8px;
+    grid-template-areas:"emoji nome pct remover" "destino destino destino destino"}
+  html[data-mode="mob"] .div-cat input,html[data-mode="mob"] .div-cat select{padding:10px;min-height:52px}
   html[data-mode="mob"] .div-cat .div-pct-wrap input{padding-right:28px}
   html[data-mode="mob"] .div-cat .div-emoji{padding:8px 2px}
   html[data-mode="mob"] .div-cat .icon-btn{width:42px;height:52px}
@@ -1756,8 +1769,6 @@
               <div class="field"><label for="divDate">Data</label>
                 <input id="divDate" aria-label="Data da divisão" type="date"></div>
             </div>
-            <div class="field mt"><label for="divWallet">Se lançar como recebimento, vai para</label>
-              <select id="divWallet" aria-label="Carteira do recebimento"><option value="pessoal">Pessoal</option><option value="empresa" class="company-label">Empresa</option></select></div>
             <div class="div-sum" id="divSum"><span>Total das porcentagens</span><strong id="divSumVal">100%</strong></div>
             <div class="banner warn div-warn" id="divWarn" role="alert"></div>
           </div>
@@ -1765,10 +1776,10 @@
           <div class="card div-area-cats">
             <div class="card-head"><div>
               <h2>Categorias e porcentagens</h2>
-              <div class="hint">Toque para editar o emoji, o nome e a porcentagem. Fica salvo neste aparelho.</div>
+              <div class="hint">Toque para editar o emoji, o nome, a porcentagem e para onde vai cada parte. Fica salvo neste aparelho.</div>
             </div>
             <button class="btn btn-sm btn-ghost" type="button" id="btnDivReset">Padrão</button></div>
-            <button class="fold-toggle" type="button" data-target="divCatsFold" data-label="Editar categorias e porcentagens" aria-expanded="false" aria-controls="divCatsFold"><span>Editar categorias e porcentagens</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <button class="fold-toggle" type="button" data-target="divCatsFold" data-label="Editar categorias e destinos" aria-expanded="false" aria-controls="divCatsFold"><span>Editar categorias e destinos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
             <div class="fold" id="divCatsFold">
             <div id="divCats"></div>
             <button class="btn div-add" type="button" id="btnDivAdd">+ Adicionar categoria</button>
@@ -1780,12 +1791,13 @@
             <div class="div-result-date" id="divResultDate"></div>
             <div class="div-lines" id="divResultLines"></div>
             <div class="div-total"><span>Total:</span><span class="v" id="divResultTotal">R$ 0,00</span></div>
+            <div class="div-dest-summary" id="divDestSummary"></div>
             <div class="div-actions">
               <button class="btn btn-gold" type="button" id="btnDivCopy">Copiar texto</button>
               <button class="btn" type="button" id="btnDivSave">Salvar no histórico</button>
-              <button class="btn div-launch" type="button" id="btnDivLaunch">Lançar como recebimento</button>
+              <button class="btn div-launch" type="button" id="btnDivLaunch">Lançar cada parte no seu destino</button>
             </div>
-            <p class="div-help">Copiar texto deixa a divisão prontinha para colar no WhatsApp. Lançar como recebimento anota o valor do dia no financeiro, na data escolhida.</p>
+            <p class="div-help">Copiar texto deixa a divisão prontinha para colar no WhatsApp. Lançar anota cada parte como recebimento na carteira escolhida para ela, na data escolhida.</p>
           </div>
 
           <div class="card div-area-historico">
@@ -1993,11 +2005,11 @@
   function defaultDivisao(){
     return {
       cats: [
-        { emoji:"📈", name:"Investimento", pct:40 },
-        { emoji:"💳", name:"Dívidas", pct:30 },
-        { emoji:"✈️", name:"Viagem", pct:10 },
-        { emoji:"🛒", name:"Feira", pct:10 },
-        { emoji:"🛍️", name:"Pessoal", pct:10 }
+        { emoji:"📈", name:"Investimento", pct:40, wallet:"pessoal" },
+        { emoji:"💳", name:"Dívidas", pct:30, wallet:"pessoal" },
+        { emoji:"✈️", name:"Viagem", pct:10, wallet:"pessoal" },
+        { emoji:"🛒", name:"Feira", pct:10, wallet:"pessoal" },
+        { emoji:"🛍️", name:"Pessoal", pct:10, wallet:"pessoal" }
       ],
       historico: [], lastSavedSig:"", lastLaunchedSig:""
     };
@@ -2029,7 +2041,8 @@
       return {
         emoji: String(c.emoji || "").slice(0, 8),
         name: String(c.name || "").slice(0, 40),
-        pct: isFinite(pct) ? Math.max(0, Math.min(100, pct)) : 0
+        pct: isFinite(pct) ? Math.max(0, Math.min(100, pct)) : 0,
+        wallet: c.wallet === "empresa" ? "empresa" : "pessoal"
       };
     });
     if (!Array.isArray(data.divisao.historico)) data.divisao.historico = [];
@@ -3525,7 +3538,8 @@
     var amount = parseMoney($("divAmount").value);
     var totalCents = amount > 0 ? Math.round(amount * 100) : 0;
     var cats = divState().cats.map(function(c){
-      return { emoji:String(c.emoji || "").trim(), name:String(c.name || "").trim(), pct:Number(c.pct) || 0 };
+      return { emoji:String(c.emoji || "").trim(), name:String(c.name || "").trim(), pct:Number(c.pct) || 0,
+        wallet: c.wallet === "empresa" ? "empresa" : "pessoal" };
     });
     var sumPct = cats.reduce(function(a, c){ return a + c.pct; }, 0);
     sumPct = Math.round(sumPct * 100) / 100;
@@ -3569,19 +3583,27 @@
     return ("💰 Divisão dos " + fmtCents(d.totalCents) + "\n\n"
       + lines.join("\n") + "\n\nTotal: " + fmtCents(d.totalCents)).replace(/\u00a0/g, " ");
   }
-  function divSignature(d){
+  function divSignature(d, legacy){
     return d.date + "|" + d.totalCents + "|" + d.cats.map(function(c, i){
-      return c.emoji + " " + c.name + " " + c.pct + " " + d.parts[i];
+      return c.emoji + " " + c.name + " " + c.pct + " " + d.parts[i]
+        + (legacy ? "" : " " + (c.wallet === "empresa" ? "empresa" : "pessoal"));
     }).join(";");
   }
   function renderDivCats(){
     var cats = divState().cats;
     $("divCats").innerHTML = cats.map(function(c, i){
+      var wallet = c.wallet === "empresa" ? "empresa" : "pessoal";
+      var nome = esc(c.name || ("categoria " + (i + 1)));
       return '<div class="div-cat">'
         + '<input class="div-emoji" type="text" maxlength="8" value="' + esc(c.emoji) + '" data-div-emoji="' + i + '" aria-label="Emoji da categoria ' + (i + 1) + '" title="Emoji">'
-        + '<input type="text" maxlength="40" value="' + esc(c.name) + '" data-div-name="' + i + '" aria-label="Nome da categoria ' + (i + 1) + '" placeholder="Nome">'
-        + '<span class="div-pct-wrap"><input type="text" inputmode="decimal" value="' + esc(String(c.pct).replace(".", ",")) + '" data-div-pct="' + i + '" aria-label="Porcentagem de ' + esc(c.name || ("categoria " + (i + 1))) + '"><span>%</span></span>'
-        + '<button class="icon-btn" type="button" data-div-remove="' + i + '" aria-label="Remover categoria ' + esc(c.name || (i + 1)) + '">' + ICO.trash + '</button>'
+        + '<input class="div-name" type="text" maxlength="40" value="' + esc(c.name) + '" data-div-name="' + i + '" aria-label="Nome da categoria ' + (i + 1) + '" placeholder="Nome">'
+        + '<span class="div-pct-wrap"><input type="text" inputmode="decimal" value="' + esc(String(c.pct).replace(".", ",")) + '" data-div-pct="' + i + '" aria-label="Porcentagem de ' + nome + '"><span>%</span></span>'
+        + '<label class="div-dest"><span>Vai para</span>'
+        + '<select data-div-wallet="' + i + '" aria-label="Para onde vai o lançamento de ' + nome + '">'
+        + '<option value="pessoal"' + (wallet === "pessoal" ? " selected" : "") + '>Pessoal</option>'
+        + '<option value="empresa" class="company-label"' + (wallet === "empresa" ? " selected" : "") + '>' + esc(companyName()) + '</option>'
+        + '</select></label>'
+        + '<button class="icon-btn" type="button" data-div-remove="' + i + '" aria-label="Remover categoria ' + nome + '">' + ICO.trash + '</button>'
         + '</div>';
     }).join("");
   }
@@ -3593,11 +3615,18 @@
     $("divResultLines").innerHTML = d.cats.length ? d.cats.map(function(c, i){
       return '<div class="div-line"><div class="div-line-top">'
         + '<span class="div-line-name">' + (c.emoji ? esc(c.emoji) + " " : "") + esc(c.name || "Sem nome")
-        + ' <span class="pct">(' + fmtPct(c.pct) + ')</span></span>'
+        + ' <span class="pct">(' + fmtPct(c.pct) + ')</span><br>'
+        + '<span class="div-line-dest">→ ' + esc(walletName(c.wallet)) + '</span></span>'
         + '<span class="div-line-amt">' + fmtCents(d.parts[i]) + '</span></div>'
         + '<div class="div-line-bar"><div style="width:' + Math.max(0, Math.min(100, c.pct)) + '%"></div></div></div>';
     }).join("") : '<div class="empty"><p>Adicione pelo menos uma categoria para dividir.</p></div>';
     $("divResultTotal").textContent = fmtCents(d.sumOk ? d.totalCents : d.partsTotal);
+    var porDestino = { pessoal:0, empresa:0 };
+    d.cats.forEach(function(c, i){ porDestino[c.wallet] += d.parts[i]; });
+    $("divDestSummary").innerHTML = d.totalCents > 0
+      ? "Ao lançar: <strong>" + esc(walletName("pessoal")) + " " + fmtCents(porDestino.pessoal) + "</strong>"
+        + " · <strong>" + esc(walletName("empresa")) + " " + fmtCents(porDestino.empresa) + "</strong>"
+      : "";
     $("divSumVal").textContent = fmtPct(d.sumPct);
     $("divSum").classList.toggle("bad", !d.sumOk);
     var warn = $("divWarn");
@@ -3629,7 +3658,8 @@
       : "As divisões que você salvar ficam aqui";
     $("divHistory").innerHTML = hist.length ? hist.map(function(h){
       var lines = (h.cats || []).map(function(c){
-        return (c.emoji ? esc(c.emoji) + " " : "") + esc(c.name) + " (" + fmtPct(c.pct) + "): " + fmtCents(c.cents);
+        return (c.emoji ? esc(c.emoji) + " " : "") + esc(c.name) + " (" + fmtPct(c.pct) + "): " + fmtCents(c.cents)
+          + (c.wallet === "empresa" || c.wallet === "pessoal" ? " → " + esc(walletName(c.wallet)) : "");
       }).join("<br>");
       return '<div class="div-hist-item"><div class="div-hist-top">'
         + '<span class="div-hist-date">' + fmtDate(h.date) + '</span>'
@@ -3663,20 +3693,26 @@
     renderDivisaoResult();
   });
   $("divDate").addEventListener("change", renderDivisaoResult);
-  $("divCats").addEventListener("input", function(ev){
+  function onDivCatsEdit(ev){
     var cats = divState().cats;
     var eEl = ev.target.closest("[data-div-emoji]");
     var nEl = ev.target.closest("[data-div-name]");
     var pEl = ev.target.closest("[data-div-pct]");
+    var wEl = ev.target.closest("[data-div-wallet]");
     if (eEl && cats[Number(eEl.dataset.divEmoji)]) cats[Number(eEl.dataset.divEmoji)].emoji = eEl.value;
     else if (nEl && cats[Number(nEl.dataset.divName)]) cats[Number(nEl.dataset.divName)].name = nEl.value;
     else if (pEl && cats[Number(pEl.dataset.divPct)]) {
       var pct = parseMoney(pEl.value);
       cats[Number(pEl.dataset.divPct)].pct = isFinite(pct) ? Math.max(0, Math.min(100, pct)) : 0;
+    }
+    else if (wEl && cats[Number(wEl.dataset.divWallet)]) {
+      cats[Number(wEl.dataset.divWallet)].wallet = wEl.value === "empresa" ? "empresa" : "pessoal";
     } else return;
     save();
     renderDivisaoResult();
-  });
+  }
+  $("divCats").addEventListener("input", onDivCatsEdit);
+  $("divCats").addEventListener("change", onDivCatsEdit);
   $("divCats").addEventListener("click", function(ev){
     var b = ev.target.closest("[data-div-remove]");
     if (!b) return;
@@ -3687,7 +3723,7 @@
     toast("Categoria removida: " + (removed && removed.name ? removed.name : "") + ".");
   });
   $("btnDivAdd").addEventListener("click", function(){
-    divState().cats.push({ emoji:"💰", name:"Nova categoria", pct:0 });
+    divState().cats.push({ emoji:"💰", name:"Nova categoria", pct:0, wallet:"pessoal" });
     save(); renderDivCats(); renderDivisaoResult();
     var inputs = document.querySelectorAll("[data-div-name]");
     var last = inputs[inputs.length - 1];
@@ -3695,7 +3731,7 @@
   });
   $("btnDivReset").addEventListener("click", function(){
     askConfirm("Voltar ao padrão?",
-      "As categorias voltam para Investimento 40%, Dívidas 30%, Viagem 10%, Feira 10% e Pessoal 10%. O histórico continua guardado.",
+      "As categorias voltam para Investimento 40%, Dívidas 30%, Viagem 10%, Feira 10% e Pessoal 10%, todas indo para o Pessoal. O histórico continua guardado.",
       function(){
         divState().cats = defaultDivisao().cats;
         save(); renderDivCats(); renderDivisaoResult();
@@ -3714,7 +3750,7 @@
     if (divState().lastSavedSig === sig) { toast("Essa divisão já está no histórico."); return; }
     divState().historico.unshift({
       id: uid(), date: d.date, totalCents: d.totalCents, created: Date.now(),
-      cats: d.cats.map(function(c, i){ return { emoji:c.emoji, name:c.name, pct:c.pct, cents:d.parts[i] }; })
+      cats: d.cats.map(function(c, i){ return { emoji:c.emoji, name:c.name, pct:c.pct, cents:d.parts[i], wallet:c.wallet }; })
     });
     divState().lastSavedSig = sig;
     save(); renderDivHistory();
@@ -3723,24 +3759,34 @@
   $("btnDivLaunch").addEventListener("click", function(){
     var d = divCompute();
     if (!d.valid) { toast("Confira o valor e feche as porcentagens em 100%."); return; }
-    var wallet = $("divWallet").value === "empresa" ? "empresa" : "pessoal";
-    var sig = divSignature(d) + "|" + wallet;
+    var sig = divSignature(d);
+    var legacySig = divSignature(d, true);
     function launch(){
-      state.entries.push({
-        id: uid(), type: "in",
-        desc: wallet === "empresa" ? "Recebimento do dia" : "Salário do dia",
-        amount: d.totalCents / 100, date: d.date,
-        cat: wallet === "empresa" ? "Vendas" : "Salário",
-        wallet: wallet, created: Date.now(), cardId: ""
+      var porDestino = { pessoal:0, empresa:0 }, lancadas = 0;
+      d.cats.forEach(function(c, i){
+        if (d.parts[i] <= 0) return;
+        state.entries.push({
+          id: uid(), type: "in",
+          desc: "Divisão do dia — " + c.name,
+          amount: d.parts[i] / 100, date: d.date,
+          cat: "Divisão do dia",
+          wallet: c.wallet, created: Date.now(), cardId: ""
+        });
+        porDestino[c.wallet] += d.parts[i];
+        lancadas++;
       });
       divState().lastLaunchedSig = sig;
       viewMonth = d.date.slice(0, 7);
       save(); render();
-      toast("Recebimento lançado: +" + fmtCents(d.totalCents) + " em " + fmtDate(d.date) + " (" + walletName(wallet) + ").");
+      toast("Lançado em " + fmtDate(d.date) + ": " + walletName("pessoal") + " +" + fmtCents(porDestino.pessoal)
+        + " · " + walletName("empresa") + " +" + fmtCents(porDestino.empresa)
+        + " (" + lancadas + (lancadas === 1 ? " parte" : " partes") + ").");
     }
-    if (divState().lastLaunchedSig === sig) {
+    if (divState().lastLaunchedSig === sig
+        || divState().lastLaunchedSig === legacySig + "|pessoal"
+        || divState().lastLaunchedSig === legacySig + "|empresa") {
       askConfirm("Lançar de novo?",
-        "Essa mesma divisão já foi lançada como recebimento. Lançar outra vez soma o valor de novo no financeiro.",
+        "Essa mesma divisão já foi lançada como recebimento. Lançar outra vez soma cada parte de novo no financeiro.",
         launch);
     } else launch();
   });
