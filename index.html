@@ -1090,6 +1090,68 @@
   html[data-mode="mob"] .div-result-title{font-size:1.22rem}
   html[data-mode="mob"] .divisao-cta{padding:16px}
 
+  /* ---------- Organizado: principal na frente, resto em Ver mais ---------- */
+  .notice,.section-sub,.user-card,.side-note,.side-actions,.vt-label,
+  #btnQuickAdd,.quick-access,.scan-note,.div-help{display:none !important}
+  .fold{display:none}
+  .fold.open{display:block}
+  .fold-toggle{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;
+    margin-top:14px;min-height:48px;padding:12px;border:1px solid var(--line2);border-radius:999px;
+    background:transparent;color:var(--gold2);font-weight:700;font-size:.95rem}
+  .fold-toggle:hover{border-color:var(--gold-dim)}
+  .fold-toggle svg{width:17px;height:17px;transition:transform .2s ease}
+  .fold-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+  /* onda decorativa nunca por cima de texto/valor */
+  .contas-resumo .hero-wave{display:none !important}
+  .hero-wave{top:0;bottom:auto;height:62px;width:min(34%,230px);opacity:.22;z-index:0}
+  .hero .trio{position:relative;z-index:2}
+  /* menu de baixo: 5 itens */
+  .bottom-nav .bn-grid{grid-template-columns:repeat(5,1fr)}
+  html[data-mode="mob"] .bottom-nav button{font-size:.7rem;letter-spacing:0}
+  /* tela Mais: lista limpa */
+  .mais-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);
+    background:linear-gradient(180deg,var(--card2),var(--card));overflow:hidden;box-shadow:var(--shadow)}
+  .mais-list button{display:flex;align-items:center;gap:15px;width:100%;text-align:left;
+    padding:17px 20px;border:0;border-bottom:1px solid var(--row-line);background:transparent;
+    color:var(--text);font-weight:700;font-size:1.02rem;min-height:60px}
+  .mais-list button:last-child{border-bottom:0}
+  .mais-list button:hover{background:var(--accent-softer)}
+  .mais-list button svg{width:23px;height:23px;color:var(--gold);flex:0 0 23px}
+  .mais-list button .m-chev{margin-left:auto;color:var(--faint);display:grid;place-items:center}
+  .mais-list button .m-chev svg{width:18px;height:18px;color:var(--faint)}
+  /* abas internas de Contas */
+  .contas-tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);
+    border-radius:999px;padding:5px;margin-bottom:16px;max-width:420px}
+  .contas-tabs button{flex:1;border:0;background:transparent;color:var(--muted);font-weight:700;
+    padding:10px;border-radius:999px;min-height:44px}
+  .contas-tabs button.active{background:linear-gradient(120deg,var(--btn-1),var(--btn-2) 60%,var(--btn-3));color:var(--on-accent)}
+  #view-contas .grid-hero{grid-template-columns:1fr}
+  #contasCalendario{display:none}
+  #contasCalendario.open{display:block}
+  #contasLista.oculta{display:none}
+  /* anotar: formulário enxuto */
+  #view-anotar .grid-hero{grid-template-columns:minmax(0,760px)}
+  .full-field{grid-column:1/-1}
+  .anotar-extra-grid{margin-top:2px}
+  #scanFold{margin-top:16px}
+  .backup-card{display:block !important}
+  .backup-card .mb-actions{display:grid;gap:10px}
+  .backup-card .btn{width:100%}
+  @media (min-width:701px){.backup-card .mb-actions{grid-template-columns:repeat(3,1fr)}}
+  .entry-summary .es{flex:1 1 100%}
+  /* início no celular: saldo, dica, atalhos, como fecha, saúde, últimos */
+  html[data-mode="mob"] #view-inicio.active{display:flex;flex-direction:column;gap:13px}
+  html[data-mode="mob"] #view-inicio .grid-hero{display:contents}
+  html[data-mode="mob"] #view-inicio .hero{order:1}
+  html[data-mode="mob"] #view-inicio .lamp-tip{order:2;margin-top:0}
+  html[data-mode="mob"] #view-inicio .shortcuts{order:3;margin-top:0}
+  html[data-mode="mob"] #view-inicio .como-card{order:4}
+  html[data-mode="mob"] #view-inicio .saude-card{order:5;margin-top:0}
+  html[data-mode="mob"] #view-inicio .recent-card{order:6;margin-top:0}
+  html[data-mode="mob"] .contas-tabs{max-width:none}
+  html[data-mode="mob"] .mais-list button{padding:16px}
+  html[data-mode="mob"] .como-card .stat .k{white-space:normal}
+
 </style>
 </head>
 <body data-view="inicio">
@@ -1121,9 +1183,6 @@
       </div>
     </div>
     <div class="mobile-menu" id="mobileMenu">
-      <button class="btn btn-sm" type="button" data-goto="divisao">Divisão</button>
-      <button class="btn btn-sm" type="button" data-goto="resumo">Resumo</button>
-      <button class="btn btn-sm" type="button" data-goto="cartoes">Cartões</button>
       <button class="btn btn-sm" type="button" data-goto="conta">Configurações</button>
       <button class="btn btn-sm" type="button" data-backup-btn="btnExport">Backup (exportar)</button>
       <button class="btn btn-sm" type="button" data-backup-btn="btnImport">Importar backup</button>
@@ -1135,7 +1194,7 @@
       <button data-view="contas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="rotulo-longo">Contas</span><span class="badge red" id="navContasBadge" style="display:none">0</span></button>
       <button data-view="cartoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span class="rotulo-longo">Cartões</span></button>
       <button data-view="lancamentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1" fill="currentColor"/><circle cx="3.5" cy="12" r="1" fill="currentColor"/><circle cx="3.5" cy="18" r="1" fill="currentColor"/></svg><span class="rotulo-longo">Lançamentos</span></button>
-      <button data-view="resumo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span class="rotulo-longo">Resumo</span></button>
+      <button data-view="resumo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span class="rotulo-longo">Relatórios</span></button>
       <button data-view="monitorar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg><span class="rotulo-longo">Monitorar</span></button>
       <button data-view="conta" id="navConta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg><span class="rotulo-longo">Configurações</span></button>
     </nav>
@@ -1171,11 +1230,6 @@
         <button class="btn btn-sm" type="button" data-goto="conta">Configurações</button>
       </div>
       <button class="btn btn-gold" id="btnQuickAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Anotar agora</button>
-    </div>
-
-    <div class="notice">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg>
-      <div><strong>Arquivo solto:</strong> seus lançamentos ficam salvos só neste navegador, neste aparelho. Use <strong>Backup (exportar)</strong> para guardar uma cópia dos seus dados.</div>
     </div>
 
     <!-- ============ INÍCIO ============ -->
@@ -1234,13 +1288,6 @@
         <button type="button" data-goto="cartoes"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 19.5c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5Z"/><circle cx="17.2" cy="9" r="2.6" opacity=".75"/><path d="M16.4 14.7c2.6.2 4.5 1.8 5.1 4.8h-4.2c-.3-2-.9-3.6-1.9-4.7.3 0 .7-.1 1-.1Z" opacity=".75"/></svg><span>Meus<br>Cartões</span></button>
       </div>
 
-      <button class="divisao-cta" type="button" data-goto="divisao">
-        <span class="d-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="7" r="3.2"/><circle cx="17" cy="17" r="3.2"/><path d="M19 5 5 19"/></svg></span>
-        <span class="d-txt"><span class="d-t">Dividir o salário do dia</span>
-        <span class="d-d" style="display:block">Investimento, dívidas, viagem, feira e pessoal nas suas porcentagens</span></span>
-        <span class="d-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
-      </button>
-
       <div class="card saude-card">
         <div class="saude-head">
           <div class="saude-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3.5 15.5 3.5 9.3A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 2.7c0 6.2-8.5 11.2-8.5 11.2Z"/></svg>Saúde do mês</div>
@@ -1249,47 +1296,13 @@
         <div class="saude-bar" id="saudeBar"><div style="width:100%"></div></div>
       </div>
 
-      <div class="mob-collapsed" id="inicioMais">
-      <div class="card monitor-strip mt" id="monitorStrip" aria-label="Monitoramento rápido do mês"></div>
-
-      <div class="card mt">
-        <div class="card-head"><div>
-          <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Meus cartões</h2>
-          <div class="hint">Uso do limite neste mês</div>
-        </div>
-        <button class="btn btn-sm btn-gold" type="button" id="btnNewCardHome">+ Cadastrar cartão</button></div>
-        <div class="rows" id="homeCardRows"></div>
-      </div>
-
-      <div class="grid grid-2 mt">
-        <div class="card">
-          <div class="card-head"><div>
-            <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>Atrasadas e vencendo</h2>
-            <div class="hint">Contas em aberto que pedem atenção</div>
-          </div>
-          <button class="btn btn-sm btn-ghost" data-goto="contas">Ver contas</button></div>
-          <div class="rows" id="alertRows"></div>
-        </div>
-        <div class="card">
-          <div class="card-head"><div>
-            <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Para onde foi o dinheiro</h2>
-            <div class="hint">Gastos do mês por categoria</div>
-          </div>
-          <button class="btn btn-sm btn-ghost" data-goto="resumo">Ver resumo</button></div>
-          <div id="homeChart"></div>
-        </div>
-      </div>
-
-      <div class="card mt">
+      <div class="card recent-card mt">
         <div class="card-head"><div>
           <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1" fill="currentColor"/><circle cx="3.5" cy="12" r="1" fill="currentColor"/><circle cx="3.5" cy="18" r="1" fill="currentColor"/></svg>Últimos lançamentos</h2>
-          <div class="hint">Os mais recentes do mês</div>
         </div>
         <button class="btn btn-sm btn-ghost" data-goto="lancamentos">Ver todos</button></div>
         <div class="rows" id="recentRows"></div>
       </div>
-      </div>
-      <button class="mob-toggle" type="button" data-target="inicioMais" data-label="Ver mais do mês: cartões, alertas e lançamentos" aria-expanded="false" aria-controls="inicioMais"><span>Ver mais do mês: cartões, alertas e lançamentos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     </section>
 
     <!-- ============ ANOTAR ============ -->
@@ -1297,6 +1310,65 @@
       <h2 class="section-title">Anotar</h2>
       <p class="section-sub">Gasto, recebimento ou conta a pagar — em segundos, sem complicação.</p>
 
+      <div class="grid grid-hero">
+        <form class="card" id="addForm" autocomplete="off">
+          <div class="type-seg" id="typeSeg" role="group" aria-label="Tipo de lançamento">
+            <button type="button" data-type="out" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m0 0 6-6m-6 6-6-6"/></svg>Gastei</button>
+            <button type="button" data-type="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>Recebi</button>
+            <button type="button" data-type="bill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Conta a pagar</button>
+          </div>
+          <div class="form-grid mt">
+            <div class="field full">
+              <label for="fDesc">Descrição</label>
+              <input id="fDesc" type="text" placeholder="Ex.: Mercado, Vendas do dia, Aluguel…" required maxlength="80">
+            </div>
+            <div class="field">
+              <label for="fAmount">Valor (R$)</label>
+              <input id="fAmount" type="text" inputmode="decimal" placeholder="0,00" required>
+            </div>
+            <div class="field">
+              <label for="fDate" id="fDateLabel">Data</label>
+              <input id="fDate" type="date" required>
+            </div>
+            <div class="full-field"><button class="fold-toggle" type="button" data-target="anotarExtra" data-label="Mais opções: carteira, categoria e cartão" aria-expanded="false" aria-controls="anotarExtra"><span>Mais opções: carteira, categoria e cartão</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+            <div class="fold full-field" id="anotarExtra"><div class="form-grid anotar-extra-grid">
+            <div class="field">
+              <label for="fWallet">Carteira</label>
+              <select id="fWallet">
+                <option value="pessoal">Pessoal</option>
+                <option value="empresa" class="company-label">Empresa</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fCat">Categoria</label>
+              <select id="fCat"></select>
+            </div>
+            <div class="field" id="fCardField">
+              <label for="fCard">Cartão usado (opcional)</label>
+              <select id="fCard"></select>
+              <span class="help" id="fCardHelp"></span>
+            </div>
+            <div class="field" id="repeatField" style="display:none">
+              <label for="fRepeat">Essa conta se repete?</label>
+              <select id="fRepeat">
+                <option value="unica">Só neste mês</option>
+                <option value="fixa">Fixa — todo mês</option>
+                <option value="parcelada">Parcelada</option>
+              </select>
+            </div>
+            <div class="field" id="installField" style="display:none">
+              <label for="fInstall">Quantas parcelas?</label>
+              <input id="fInstall" type="number" min="2" max="72" value="12">
+              <span class="help">O valor acima é o de cada parcela.</span>
+            </div>
+            </div><div class="card mt"><h2>Atalhos rápidos</h2><div class="hint" style="margin-bottom:14px">Toque para preencher a descrição e a categoria.</div><div class="quick" id="quickChips"></div></div></div>
+          </div>
+          <button class="btn btn-gold mt" type="submit" style="width:100%;padding:15px;font-size:1.05rem">Salvar lançamento</button>
+        </form>
+
+      </div>
+      <button class="fold-toggle" type="button" data-target="scanFold" data-label="Escanear dívidas" aria-expanded="false" aria-controls="scanFold"><span>Escanear dívidas</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="fold" id="scanFold">
       <div class="card scan-card" id="scanCard">
         <div class="scan-head">
           <div class="scan-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M3 12h18"/></svg></div>
@@ -1336,87 +1408,15 @@
         <div class="scan-wizard" id="scanWizard"></div>
       </div>
 
-      <div class="grid grid-hero">
-        <form class="card" id="addForm" autocomplete="off">
-          <div class="type-seg" id="typeSeg" role="group" aria-label="Tipo de lançamento">
-            <button type="button" data-type="out" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m0 0 6-6m-6 6-6-6"/></svg>Gastei</button>
-            <button type="button" data-type="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>Recebi</button>
-            <button type="button" data-type="bill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Conta a pagar</button>
-          </div>
-          <div class="form-grid mt">
-            <div class="field full">
-              <label for="fDesc">Descrição</label>
-              <input id="fDesc" type="text" placeholder="Ex.: Mercado, Vendas do dia, Aluguel…" required maxlength="80">
-            </div>
-            <div class="field">
-              <label for="fAmount">Valor (R$)</label>
-              <input id="fAmount" type="text" inputmode="decimal" placeholder="0,00" required>
-            </div>
-            <div class="field">
-              <label for="fDate" id="fDateLabel">Data</label>
-              <input id="fDate" type="date" required>
-            </div>
-            <div class="field">
-              <label for="fWallet">Carteira</label>
-              <select id="fWallet">
-                <option value="pessoal">Pessoal</option>
-                <option value="empresa" class="company-label">Empresa</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="fCat">Categoria</label>
-              <select id="fCat"></select>
-            </div>
-            <div class="field" id="fCardField">
-              <label for="fCard">Cartão usado (opcional)</label>
-              <select id="fCard"></select>
-              <span class="help" id="fCardHelp"></span>
-            </div>
-            <div class="field" id="repeatField" style="display:none">
-              <label for="fRepeat">Essa conta se repete?</label>
-              <select id="fRepeat">
-                <option value="unica">Só neste mês</option>
-                <option value="fixa">Fixa — todo mês</option>
-                <option value="parcelada">Parcelada</option>
-              </select>
-            </div>
-            <div class="field" id="installField" style="display:none">
-              <label for="fInstall">Quantas parcelas?</label>
-              <input id="fInstall" type="number" min="2" max="72" value="12">
-              <span class="help">O valor acima é o de cada parcela.</span>
-            </div>
-          </div>
-          <button class="btn btn-gold mt" type="submit" style="width:100%;padding:15px;font-size:1.05rem">Salvar lançamento</button>
-        </form>
-
-        <div>
-          <div class="card">
-            <h2>Atalhos rápidos</h2>
-            <div class="hint" style="margin-bottom:14px">Toque para preencher a descrição e a categoria.</div>
-            <div class="quick" id="quickChips"></div>
-          </div>
-          <div class="card mt">
-            <h2>Como funciona</h2>
-            <div class="mob-collapsed" id="comoFuncionaExtra">
-            <div class="stat-list">
-              <div class="stat"><span class="k"><strong style="color:var(--text)">Gastei / Recebi</strong><br>Entra na hora no saldo do mês.</span></div>
-              <div class="stat"><span class="k"><strong style="color:var(--text)">Conta a pagar</strong><br>Fica em “Falta pagar” até você marcar como paga na aba Contas.</span></div>
-              <div class="stat"><span class="k"><strong style="color:var(--text)">Fixa ou parcelada</strong><br>Aparece sozinha nos próximos meses, no mesmo dia de vencimento.</span></div>
-              <div class="stat"><span class="k"><strong style="color:var(--text)" id="anotarWalletTitle">Pessoal x Empresa</strong><br>Separe o dinheiro da empresa do seu. O filtro no topo mostra cada um.</span></div>
-            </div>
-            </div>
-            <button class="mob-toggle" type="button" data-target="comoFuncionaExtra" data-label="Ver como funciona" aria-expanded="false" aria-controls="comoFuncionaExtra"><span>Ver como funciona</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-          </div>
-        </div>
       </div>
     </section>
 
     <!-- ============ CONTAS ============ -->
     <section class="view" id="view-contas">
       <h2 class="section-title contas-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M16 12.5h.01" stroke-width="3"/><path d="M4 9V6a2 2 0 0 1 2-2h11"/></svg>Contas</h2>
-      <p class="section-sub">Vencimentos do mês, fixas e parceladas. Toque em Pagar quando quitar.</p>
+      <div class="contas-tabs" role="group" aria-label="Contas: lista ou calendário"><button type="button" data-contas-tab="lista" class="active">Lista</button><button type="button" data-contas-tab="calendario">Calendário</button></div>
       <div class="grid grid-hero">
-        <div>
+        <div id="contasLista">
           <div class="card contas-resumo">
             <svg class="hero-wave" viewBox="0 0 420 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 132 C90 128 150 108 225 84 C300 60 350 18 420 8 L420 150 L0 150 Z" fill="currentColor" opacity=".16"/><path d="M0 132 C90 128 150 108 225 84 C300 60 350 18 420 8" fill="none" stroke="currentColor" stroke-width="3"/></svg>
             <div class="cr-head">
@@ -1438,21 +1438,13 @@
             </div>
           </div>
           <div id="billRows"></div>
-          <div class="card contas-footer">
-            <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20v-6M11 20V6M17 20v-9M3 20h18"/></svg></span>
-            <div class="f-txt">
-              <div class="f-t">Resumo do mês</div>
-              <div class="f-d" id="contasResumoText">—</div>
-            </div>
-            <button class="btn btn-sm" type="button" data-goto="resumo">Ver detalhes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
-          </div>
         </div>
-        <div class="card">
+        <div class="card" id="contasCalendario">
           <div class="card-head"><div>
             <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendário de vencimentos</h2>
             <div class="hint" id="calHint">—</div>
           </div></div>
-          <div class="mob-collapsed" id="calendarioExtra">
+          <div id="calendarioExtra">
             <div class="cal" id="calendar"></div>
             <div class="legend">
               <span><i style="background:var(--gold)"></i>A vencer</span>
@@ -1460,7 +1452,6 @@
               <span><i style="background:var(--green)"></i>Paga</span>
             </div>
           </div>
-          <button class="mob-toggle" type="button" data-target="calendarioExtra" data-label="Ver calendário" aria-expanded="false" aria-controls="calendarioExtra"><span>Ver calendário</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         </div>
       </div>
     </section>
@@ -1488,7 +1479,7 @@
 
     <!-- ============ RESUMO ============ -->
     <section class="view" id="view-resumo">
-      <h2 class="section-title">Resumo</h2>
+      <h2 class="section-title">Relatórios</h2>
       <p class="section-sub">Para onde foi o dinheiro, como estão os últimos meses e sua meta.</p>
       <div class="grid grid-2">
         <div class="card">
@@ -1506,20 +1497,21 @@
           <div class="stat-list" id="walletStats"></div>
         </div>
       </div>
+      <button class="fold-toggle" type="button" data-target="relatoriosExtra" data-label="Ver últimos 6 meses e meta" aria-expanded="false" aria-controls="relatoriosExtra"><span>Ver últimos 6 meses e meta</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="fold" id="relatoriosExtra">
       <div class="grid grid-2 mt">
         <div class="card">
           <div class="card-head"><div>
             <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 11V7h-4"/></svg>Últimos 6 meses</h2>
             <div class="hint">O que entrou e o que saiu</div>
           </div></div>
-          <div class="mob-collapsed" id="mesesExtra">
+          <div id="mesesExtra">
             <div class="months" id="monthsChart"></div>
             <div class="legend">
               <span><i style="background:var(--green)"></i>Recebi</span>
               <span><i style="background:var(--red)"></i>Gastei</span>
             </div>
           </div>
-          <button class="mob-toggle" type="button" data-target="mesesExtra" data-label="Ver últimos 6 meses" aria-expanded="false" aria-controls="mesesExtra"><span>Ver últimos 6 meses</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         </div>
         <div class="card">
           <div class="card-head"><div>
@@ -1541,8 +1533,8 @@
             <div class="bar-note" id="goalNote">Defina uma meta para acompanhar seu progresso.</div>
             <button class="btn btn-gold mt" type="submit">Salvar meta</button>
           </form>
-          <div class="tip" id="resumoTip">Separar o dinheiro da empresa do pessoal é o passo que mais organiza: você enxerga se a empresa está dando lucro de verdade.</div>
         </div>
+      </div>
       </div>
     </section>
 
@@ -1569,6 +1561,8 @@
         </div>
       </div>
 
+      <button class="fold-toggle" type="button" data-target="monitorDetalhes" data-label="Ver fluxo, comparação e mais" aria-expanded="false" aria-controls="monitorDetalhes"><span>Ver fluxo, comparação e mais</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="fold" id="monitorDetalhes">
       <div class="card mt">
         <div class="card-head"><div>
           <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 11V7h-4"/></svg>Fluxo dia a dia</h2>
@@ -1579,7 +1573,7 @@
 
       <div class="kpi-grid mt" id="monitorKpis"></div>
 
-      <div class="mob-collapsed" id="monitorExtra">
+      <div id="monitorExtra">
         <div class="grid grid-2 mt">
           <div class="card">
             <div class="card-head"><div>
@@ -1626,7 +1620,7 @@
           </div>
         </div>
       </div>
-      <button class="mob-toggle" type="button" data-target="monitorExtra" data-label="Ver comparação, vencimentos e mais" aria-expanded="false" aria-controls="monitorExtra"><span>Ver comparação, vencimentos e mais</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
     </section>
 
     <!-- ============ CARTÕES ============ -->
@@ -1703,13 +1697,16 @@
             <h2>Como usar</h2>
             <div class="hint">O cartão entra no seu controle do mês</div>
           </div></div>
-          <div class="stat-list">
+          <button class="fold-toggle" type="button" data-target="cartoesComo" data-label="Ver como usar" aria-expanded="false" aria-controls="cartoesComo"><span>Ver como usar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="fold" id="cartoesComo">
+          <div class="stat-list mt">
             <div class="stat"><span class="k"><strong style="color:var(--text)">1. Cadastre o cartão</strong><br>Nome, limite e dias de fechamento e vencimento.</span></div>
             <div class="stat"><span class="k"><strong style="color:var(--text)">2. Anote o gasto</strong><br>Na aba Anotar, escolha o cartão em “Cartão usado”.</span></div>
             <div class="stat"><span class="k"><strong style="color:var(--text)">3. Acompanhe o limite</strong><br>Aqui e no Início você vê quanto já usou no mês e quanto ainda sobra do limite.</span></div>
             <div class="stat"><span class="k"><strong style="color:var(--text)">Fatura como conta</strong><br>Quando a fatura fechar, anote o valor como “Conta a pagar” escolhendo o cartão — assim ela entra no “Falta pagar”.</span></div>
           </div>
           <div class="stat-list mt" id="cardsSummary"></div>
+          </div>
         </div>
       </div>
       <div class="card mt">
@@ -1750,8 +1747,11 @@
               <div class="hint">Toque para editar o emoji, o nome e a porcentagem. Fica salvo neste aparelho.</div>
             </div>
             <button class="btn btn-sm btn-ghost" type="button" id="btnDivReset">Padrão</button></div>
+            <button class="fold-toggle" type="button" data-target="divCatsFold" data-label="Editar categorias e porcentagens" aria-expanded="false" aria-controls="divCatsFold"><span>Editar categorias e porcentagens</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="fold" id="divCatsFold">
             <div id="divCats"></div>
             <button class="btn div-add" type="button" id="btnDivAdd">+ Adicionar categoria</button>
+            </div>
           </div>
 
           <div class="card div-result-card div-area-resultado">
@@ -1772,8 +1772,24 @@
               <h2>Histórico das divisões</h2>
               <div class="hint" id="divHistHint">As divisões que você salvar ficam aqui</div>
             </div></div>
-            <div id="divHistory"></div>
+            <button class="fold-toggle" type="button" data-target="divHistFold" data-label="Ver histórico" aria-expanded="false" aria-controls="divHistFold"><span>Ver histórico</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="fold" id="divHistFold"><div id="divHistory"></div></div>
           </div>
+      </div>
+    </section>
+
+    <!-- ============ MAIS ============ -->
+    <section class="view" id="view-mais">
+      <h2 class="section-title">Mais</h2>
+      <div class="mais-list">
+        <button type="button" data-goto="lancamentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1" fill="currentColor"/><circle cx="3.5" cy="12" r="1" fill="currentColor"/><circle cx="3.5" cy="18" r="1" fill="currentColor"/></svg>Lançamentos<span class="m-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
+        <button type="button" data-goto="monitorar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>Monitorar<span class="m-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
+        <button type="button" data-goto="cartoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Cartões<span class="m-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
+        <button type="button" data-goto="resumo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Relatórios<span class="m-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
+        <button type="button" data-open-scan="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M3 12h18"/></svg>Escanear dívidas<span class="m-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
+        <button type="button" data-goto="conta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>Configurações<span class="m-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
+        <button type="button" data-backup-btn="btnExport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Backup (exportar)<span class="m-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
+        <button type="button" data-backup-btn="btnImport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0 4 4m-4-4L8 7"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Importar backup<span class="m-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
       </div>
     </section>
 
@@ -1792,12 +1808,11 @@
         </form>
         <div class="card">
           <h2>Resumo</h2>
-          <div class="stat-list mt" id="contaInfo"></div>
+          <button class="fold-toggle" type="button" data-target="contaResumoFold" data-label="Ver resumo dos dados" aria-expanded="false" aria-controls="contaResumoFold"><span>Ver resumo dos dados</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="fold" id="contaResumoFold"><div class="stat-list mt" id="contaInfo"></div></div>
         </div>
       </div>
-    </section>
-
-    <div class="card mt mobile-backup">
+    <div class="card mt backup-card">
       <div class="card-head"><div>
         <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Backup e arquivo</h2>
         <div class="hint">Seus lançamentos ficam salvos só neste navegador, neste aparelho. Guarde uma cópia de vez em quando.</div>
@@ -1808,6 +1823,7 @@
         <button class="btn btn-ghost" id="btnDownloadHtmlM">Baixar este HTML</button>
       </div>
     </div>
+    </section>
   </main>
 </div>
 
@@ -1818,8 +1834,7 @@
     <button type="button" data-view="contas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Contas<span class="bn-badge" id="overdueBadge" style="display:none">0</span></button>
     <button type="button" data-view="anotar" class="bn-anotar" aria-label="Anotar lançamento"><span class="bn-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>Anotar</button>
     <button type="button" data-view="divisao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="7" r="3.2"/><circle cx="17" cy="17" r="3.2"/><path d="M19 5 5 19"/></svg>Divisão</button>
-    <button type="button" data-view="lancamentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1" fill="currentColor"/><circle cx="3.5" cy="12" r="1" fill="currentColor"/><circle cx="3.5" cy="18" r="1" fill="currentColor"/></svg>Lançamentos</button>
-    <button type="button" data-view="monitorar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>Monitorar</button>
+    <button type="button" data-view="mais"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>Mais</button>
   </div>
 </nav>
 
@@ -2350,21 +2365,8 @@
     saudeBar.className = "saude-bar" + (saudeCls ? " " + saudeCls : "");
     saudeBar.firstElementChild.style.width = saudePct + "%";
 
-    /* alertas: mês visto + 2 meses anteriores (atrasadas que ficaram) */
-    var alerts = [];
-    [addMonths(viewMonth,-2), addMonths(viewMonth,-1), viewMonth].forEach(function(k){
-      occurrences(k).forEach(function(o){ if (!o.paid) alerts.push(o); });
-    });
-    var soonLimit = dateStr(new Date(today.getTime() + 7*864e5));
-    alerts = alerts.filter(function(o){ return o.due <= soonLimit || o.month === viewMonth; })
-      .sort(function(a,b){ return a.due < b.due ? -1 : 1; }).slice(0, 6);
-    $("alertRows").innerHTML = alerts.length
-      ? alerts.map(function(o){ return billRow(o, true); }).join("")
-      : emptyBox("Nada vencendo", "Nenhuma conta atrasada ou vencendo nos próximos 7 dias. Tudo sob controle.", "", "");
-
-    $("homeChart").innerHTML = catChartHTML(s.entries, 5);
     $("recentRows").innerHTML = s.entries.length
-      ? s.entries.slice(0, 6).map(function(e){ return entryRow(e, false); }).join("")
+      ? s.entries.slice(0, 3).map(function(e){ return entryRow(e, false); }).join("")
       : emptyBox("Nenhum lançamento neste mês", "Anote o primeiro gasto ou recebimento para o sistema começar a trabalhar por você.", "Anotar agora", "anotar");
 
     /* selo de contas atrasadas no menu de baixo */
@@ -2387,10 +2389,6 @@
       : "Nenhuma conta neste mês";
     $("contasTotalPagar").textContent = fmt(s.falta);
     $("contasJaPago").textContent = fmt(s.pago);
-    $("contasResumoText").textContent = s.occ.length
-      ? s.occ.length + (s.occ.length === 1 ? " conta" : " contas") + ", total de " + fmt(s.falta + s.pago)
-        + (s.pago > 0 ? " · já pago " + fmt(s.pago) : "")
-      : "Nenhuma conta neste mês";
     $("billRows").innerHTML = s.occ.length
       ? s.occ.map(function(o){ return billCard(o); }).join("")
       : '<div class="card mt">' + emptyBox("Nenhuma conta neste mês", "Cadastre aluguel, luz, internet e outras contas fixas ou parceladas para nunca perder um vencimento.", "Nova conta", "anotar") + '</div>';
@@ -2457,11 +2455,9 @@
     /* totais da lista filtrada em Lançamentos */
     var lIn = 0, lOut = 0;
     list.forEach(function(e){ if (e.type === "in") lIn += e.amount; else lOut += e.amount; });
-    $("entrySummary").innerHTML =
-      '<div class="es"><div class="k">Lançamentos</div><div class="v">' + list.length + '</div></div>'
-      + '<div class="es"><div class="k">Recebi</div><div class="v pos">' + fmt(lIn) + '</div></div>'
-      + '<div class="es"><div class="k">Gastei</div><div class="v negv">' + fmt(lOut) + '</div></div>'
-      + '<div class="es"><div class="k">Saldo da lista</div><div class="v ' + (lIn - lOut >= 0 ? "pos" : "negv") + '">' + fmt(lIn - lOut) + '</div></div>';
+    $("entrySummary").innerHTML = '<div class="es"><div class="v" style="font-size:1rem">' + list.length
+      + (list.length === 1 ? " lançamento" : " lançamentos") + ' · Recebi <span class="pos">' + fmt(lIn)
+      + '</span> · Gastei <span class="negv">' + fmt(lOut) + "</span></div></div>";
 
     renderCards();
     renderMonitor(s);
@@ -2527,18 +2523,6 @@
         + '</div></div>';
     }).join("") + '</div>'
       : emptyBox("Nenhum cartão cadastrado", "Cadastre seu primeiro cartão no formulário acima — crédito ou débito — e depois escolha ele ao anotar cada gasto.", "", "");
-    $("homeCardRows").innerHTML = cards.length ? cards.slice(0, 3).map(function(c){
-      var used = cardUsedMonth(c.id, viewMonth);
-      var pct = c.limit > 0 ? Math.round(used / c.limit * 100) : 0;
-      var due = nextDayDate(c.dueDay);
-      return '<div class="row"><div class="dot">' + ICO.bill + '</div>'
-        + '<div class="info"><div class="desc">' + esc(cardLabel(c))
-        + (c.limit > 0 && pct >= 80 ? '<span class="badge ' + (pct >= 100 ? "red" : "amber") + '">' + pct + '% do limite</span>' : '') + '</div>'
-        + '<div class="meta">' + esc(cardTypeLabel(c.type)) + ' · ' + esc(walletName(c.wallet))
-        + (due ? ' · fatura vence ' + fmtDate(due) : '') + '</div></div>'
-        + '<div class="amount">' + fmt(used) + (c.limit > 0 ? '<div class="meta" style="text-align:right">de ' + fmt(c.limit) + '</div>' : '') + '</div></div>';
-    }).join("") + (cards.length > 3 ? '<button class="btn btn-sm btn-ghost mt" type="button" data-goto="cartoes">Ver todos os ' + cards.length + ' cartões</button>' : '')
-      : emptyBox("Nenhum cartão cadastrado", "Cadastre seus cartões de crédito e débito para acompanhar limite, fechamento e vencimento.", "Cadastrar cartão", "cartoes");
   }
 
   /* ---------- monitorar: saúde, fluxo, projeção, comparação e alertas ---------- */
@@ -2689,18 +2673,6 @@
     var hs = healthScore(s);
     var semDados = !state.entries.length && !state.bills.length;
 
-    /* faixa rápida no Início */
-    $("monitorStrip").innerHTML =
-      '<div class="ms-item"><div class="k">Saúde do mês</div><div class="v">'
-      + (semDados ? "—" : hs.score + ' <small style="font-size:.8rem;color:var(--muted)">' + hs.label + '</small>')
-      + '</div><div class="d">' + (semDados ? "anote para começar" : "nota de 0 a 100") + '</div></div>'
-      + '<div class="ms-item"><div class="k">Saldo projetado</div><div class="v ' + (saldoProjetado >= 0 ? "pos" : "negv") + '">'
-      + fmt(saldoProjetado) + '</div><div class="d">no ritmo de gasto atual</div></div>'
-      + '<div class="ms-item"><div class="k">Gasto vs mês anterior</div><div class="v">' + fmt(s.out) + '</div>'
-      + '<div>' + deltaHTML(s.out, prev.out, false) + '</div></div>'
-      + '<div class="ms-item"><div class="k">Contas atrasadas</div><div class="v ' + (hs.atrasadas ? "negv" : "pos") + '">'
-      + hs.atrasadas + '</div><div class="d">' + (hs.atrasadas ? "pedem atenção agora" : "nenhuma atrasada") + '</div></div>'
-      + '<button class="btn btn-gold" type="button" data-goto="monitorar">Monitorar</button>';
 
     /* nota de saúde */
     $("scoreHint").textContent = "Nota de 0 a 100 · " + monthLabel(viewMonth)
@@ -2869,8 +2841,9 @@
     document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("active", v.id === "view-" + view); });
     document.querySelectorAll("#nav button").forEach(function(b){ b.classList.toggle("active", b.dataset.view === view); });
     document.querySelectorAll("#bottomNav button").forEach(function(b){
-      b.classList.toggle("active", b.dataset.view === view);
-      b.setAttribute("aria-pressed", b.dataset.view === view ? "true" : "false");
+      var on = b.dataset.view === view || (b.dataset.view === "mais" && ["mais","lancamentos","monitorar","cartoes","resumo","conta"].indexOf(view) >= 0);
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
     });
     if (view === "divisao") {
       if (!$("divDate").value) $("divDate").value = todayStr;
@@ -2897,7 +2870,7 @@
   });
   /* celular: blocos secundários atrás de "Ver mais" (no computador ficam abertos) */
   document.addEventListener("click", function(ev){
-    var t = ev.target.closest(".mob-toggle");
+    var t = ev.target.closest(".mob-toggle,.fold-toggle");
     if (!t) return;
     var box = $(t.dataset.target);
     if (!box) return;
@@ -2908,18 +2881,26 @@
   $("monthLabel").addEventListener("click", function(){
     viewMonth = todayStr.slice(0,7); render();
   });
+  function openFold(id){
+    var box = $(id); if (!box) return;
+    box.classList.add("open");
+    var tg = document.querySelector('.fold-toggle[data-target="' + id + '"]');
+    if (tg) { tg.setAttribute("aria-expanded", "true"); tg.querySelector("span").textContent = "Mostrar menos"; }
+  }
+  function setContasTab(tab){
+    document.querySelectorAll("[data-contas-tab]").forEach(function(b){ b.classList.toggle("active", b.dataset.contasTab === tab); });
+    $("contasLista").classList.toggle("oculta", tab !== "lista");
+    $("contasCalendario").classList.toggle("open", tab === "calendario");
+  }
   document.addEventListener("click", function(ev){
+    var ct = ev.target.closest("[data-contas-tab]");
+    if (ct) { setContasTab(ct.dataset.contasTab); return; }
+    var sc = ev.target.closest("[data-open-scan]");
+    if (sc) { goto("anotar"); openFold("scanFold"); setTimeout(function(){ $("scanCard").scrollIntoView({behavior:"smooth", block:"start"}); }, 60); return; }
     var g = ev.target.closest("[data-goto]");
     if (g) {
       goto(g.dataset.goto);
-      if (g.dataset.openCal) {
-        var cal = $("calendarioExtra");
-        if (cal && !cal.classList.contains("open")) {
-          cal.classList.add("open");
-          var tg = document.querySelector('.mob-toggle[data-target="calendarioExtra"]');
-          if (tg) { tg.setAttribute("aria-expanded", "true"); tg.querySelector("span").textContent = "Mostrar menos"; }
-        }
-      }
+      if (g.dataset.openCal) setContasTab("calendario");
       return;
     }
     var pay = ev.target.closest("[data-pay]");
@@ -2949,7 +2930,6 @@
   });
   $("btnQuickAdd").addEventListener("click", function(){ goto("anotar"); $("fDesc").focus(); });
   $("btnNewBill").addEventListener("click", function(){ setFormType("bill"); goto("anotar"); $("fDesc").focus(); });
-  $("btnNewCardHome").addEventListener("click", function(){ resetCardForm(); goto("cartoes"); $("cardName").focus(); });
   $("prevMonth").addEventListener("click", function(){ viewMonth = addMonths(viewMonth, -1); render(); });
   $("nextMonth").addEventListener("click", function(){ viewMonth = addMonths(viewMonth, 1); render(); });
   $("walletFilter").addEventListener("click", function(ev){
@@ -2989,6 +2969,7 @@
     $("repeatField").style.display = type === "bill" ? "" : "none";
     $("installField").style.display = (type === "bill" && $("fRepeat").value === "parcelada") ? "" : "none";
     fillCats($("fCat"), type, $("fWallet").value);
+    if (type === "bill") openFold("anotarExtra");
   }
   $("typeSeg").addEventListener("click", function(ev){
     var b = ev.target.closest("button[data-type]");
@@ -3294,9 +3275,7 @@
     $("sideUserName").textContent = currentUser.name || "Meu financeiro";
     $("sideUserMeta").textContent = companyName();
     document.querySelectorAll(".company-label").forEach(function(el){ el.textContent = companyName(); });
-    $("anotarWalletTitle").textContent = "Pessoal x " + companyName();
     $("resumoWalletTitle").textContent = "Pessoal x " + companyName();
-    $("resumoTip").textContent = "Separar o dinheiro de " + companyName() + " do pessoal é o passo que mais organiza: você enxerga se a empresa está dando lucro de verdade.";
   }
   $("contaForm").addEventListener("submit", function(ev){
     ev.preventDefault();
@@ -4168,8 +4147,8 @@
     clone.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("active", v.id === "view-inicio"); });
     var cside = clone.querySelector(".side");
     if (cside) cside.classList.remove("menu-open");
-    clone.querySelectorAll(".mob-collapsed.open").forEach(function(o){ o.classList.remove("open"); });
-    clone.querySelectorAll(".mob-toggle").forEach(function(t){
+    clone.querySelectorAll(".mob-collapsed.open,.fold.open").forEach(function(o){ o.classList.remove("open"); });
+    clone.querySelectorAll(".mob-toggle,.fold-toggle").forEach(function(t){
       t.setAttribute("aria-expanded", "false");
       var sp2 = t.querySelector("span");
       if (sp2 && t.dataset.label) sp2.textContent = t.dataset.label;
