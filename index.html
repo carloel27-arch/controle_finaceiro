@@ -1189,6 +1189,65 @@
   html[data-mode="mob"] .mais-list button{padding:16px}
   html[data-mode="mob"] .como-card .stat .k{white-space:normal}
 
+
+  /* ---------- Guardar (juntar contas) ---------- */
+  .guardado-strip{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-top:14px;position:relative;z-index:2;
+    padding:13px 16px;border-radius:14px;border:1px solid var(--gold-dim);background:var(--accent-soft);color:var(--text)}
+  .guardado-strip .gs-ico{color:var(--gold);display:grid;place-items:center;flex:0 0 auto}
+  .guardado-strip .gs-ico svg{width:24px;height:24px}
+  .guardado-strip .gs-col{flex:1;min-width:0}
+  .guardado-strip .gs-k{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .guardado-strip .gs-v{font-weight:850;font-size:1.08rem;white-space:nowrap}
+  .guardado-strip .gs-chev{color:var(--gold);flex:0 0 auto}
+  .guardado-strip .gs-chev svg{width:20px;height:20px;display:block}
+  .guard-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .guard-actions .btn{flex:1 1 210px;padding:14px}
+  .guard-card{margin-bottom:16px}
+  .guard-head{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .guard-head .g-info{flex:1;min-width:200px}
+  .guard-head h2{font-size:1.18rem}
+  .guard-meta{color:var(--muted);font-size:.9rem;margin-top:3px}
+  .guard-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  .guard-trio .box{background:var(--inset);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+  .guard-trio .t{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .guard-trio .v{font-weight:850;font-size:1.12rem;margin-top:4px;white-space:nowrap}
+  .guard-bills{margin-top:14px;border-top:1px dashed var(--line2);padding-top:6px}
+  .guard-bill-row{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--row-line);flex-wrap:wrap}
+  .guard-bill-row:last-child{border-bottom:0}
+  .guard-bill-row .info{flex:1;min-width:150px}
+  .guard-bill-row .desc{font-weight:700}
+  .guard-bill-row .meta{color:var(--faint);font-size:.83rem}
+  .guard-acts{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+  .guard-acts .btn{flex:1 1 150px}
+  .guard-acts .icon-btn{flex:0 0 44px;width:44px;height:44px}
+  .guard-hist{display:none;margin-top:16px;border-top:1px dashed var(--line2);padding-top:12px}
+  .guard-hist.open{display:block}
+  .guard-hist .bh-title{font-weight:800;margin-bottom:6px}
+  .guard-pick{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+  .guard-pick button{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:13px 15px;
+    border:1px solid var(--line2);border-radius:14px;background:var(--input-bg);color:var(--text);min-height:56px}
+  .guard-pick button .pk-check{width:26px;height:26px;flex:0 0 26px;border-radius:50%;border:2px solid var(--line2);
+    display:grid;place-items:center;color:transparent}
+  .guard-pick button .pk-check svg{width:15px;height:15px}
+  .guard-pick button.selected{border-color:var(--gold);background:var(--accent-soft)}
+  .guard-pick button.selected .pk-check{background:linear-gradient(120deg,var(--btn-1),var(--btn-2));border-color:transparent;color:var(--on-accent)}
+  .guard-pick .info{flex:1;min-width:0}
+  .guard-pick .desc{font-weight:750}
+  .guard-pick .meta{color:var(--faint);font-size:.83rem}
+  .guard-pick .amount{font-weight:800;white-space:nowrap}
+  .guard-form-summary{margin-top:16px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--inset);font-weight:700}
+  #guardMoveForm .field{margin-top:15px}
+  html[data-mode="mob"] .guard-trio{gap:7px}
+  html[data-mode="mob"] .guard-trio .box{padding:10px}
+  html[data-mode="mob"] .guard-trio .v{font-size:.98rem}
+  html[data-mode="mob"] .guard-acts .btn{flex:1 1 42%}
+  html[data-mode="mob"] body[data-view="guardar"] .section-title{margin-bottom:4px}
+  .offline-note{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+  .btn svg{pointer-events:none}
+  .guard-hist .bh-row{padding:9px 0;border-bottom:1px solid var(--row-line)}
+  .guard-hist .bh-row:last-child{border-bottom:0}
+  .guard-hist .bh-src{white-space:normal;flex:1;min-width:130px}
+
 </style>
 </head>
 <body data-view="inicio">
@@ -1229,6 +1288,7 @@
       <button data-view="anotar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span class="rotulo-longo">Anotar</span></button>
       <button data-view="divisao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="7" r="3.2"/><circle cx="17" cy="17" r="3.2"/><path d="M19 5 5 19"/></svg><span class="rotulo-longo">Divisão</span></button>
       <button data-view="contas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="rotulo-longo">Contas</span><span class="badge red" id="navContasBadge" style="display:none">0</span></button>
+      <button data-view="guardar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="rotulo-longo">Guardar</span></button>
       <button data-view="cartoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span class="rotulo-longo">Cartões</span></button>
       <button data-view="lancamentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1" fill="currentColor"/><circle cx="3.5" cy="12" r="1" fill="currentColor"/><circle cx="3.5" cy="18" r="1" fill="currentColor"/></svg><span class="rotulo-longo">Lançamentos</span></button>
       <button data-view="resumo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span class="rotulo-longo">Relatórios</span></button>
@@ -1240,7 +1300,7 @@
       <div class="u-meta" id="sideUserMeta">—</div>
     </div>
     <div class="spacer"></div>
-    <p class="side-note rotulo-longo">Este arquivo salva seus lançamentos só neste navegador, neste aparelho. Faça o backup de vez em quando para não perder nada.</p>
+    <p class="side-note rotulo-longo">Funciona sem internet · dados neste aparelho. Faça o backup de vez em quando para não perder nada.</p>
     <div class="side-actions">
       <button class="btn btn-sm" id="btnExport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span class="rotulo-longo">Backup (exportar)</span></button>
       <button class="btn btn-sm" id="btnImport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0 4 4m-4-4L8 7"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span class="rotulo-longo">Importar backup</span></button>
@@ -1286,6 +1346,12 @@
             <div class="box"><div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>Gastei</div><div class="v negv" id="tGastei">R$ 0,00</div></div>
             <div class="box"><div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Falta pagar</div><div class="v goldv" id="tFalta">R$ 0,00</div></div>
           </div>
+                    <button class="guardado-strip" type="button" data-goto="guardar" aria-label="Abrir Guardar: dinheiro separado para as contas">
+            <span class="gs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+            <span class="gs-col"><span class="gs-k">Guardado</span><br><span class="gs-v goldv" id="heroGuardado">R$ 0,00</span></span>
+            <span class="gs-col"><span class="gs-k">Saldo livre</span><br><span class="gs-v" id="heroLivre">R$ 0,00</span></span>
+            <span class="gs-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
+          </button>
           <div class="bar" id="spentBar"><div style="width:0%"></div></div>
           <div class="bar-note" id="spentNote">Anote o primeiro recebimento para começar.</div>
         </div>
@@ -1815,10 +1881,62 @@
       </div>
     </section>
 
+
+    <!-- ============ GUARDAR ============ -->
+    <section class="view" id="view-guardar">
+      <h2 class="section-title">Guardar</h2>
+      <p class="offline-note">Junte duas ou mais contas — ex.: Aluguel + Internet do dia 10 — e vá guardando o dinheiro até completar.<br><strong>Funciona sem internet · dados neste aparelho.</strong></p>
+      <div class="card" style="margin-bottom:18px">
+        <div class="stat-list" id="guardadoSummary"></div>
+      </div>
+      <div class="guard-actions">
+        <button class="btn btn-gold" type="button" data-guard-new="contas">+ Juntar contas</button>
+        <button class="btn" type="button" data-guard-new="avulso">+ Guardado avulso (meta)</button>
+      </div>
+      <form class="card" id="guardadoFormCard" autocomplete="off" style="display:none;margin-bottom:18px">
+        <div class="card-head"><div>
+          <h2 id="guardFormTitle">Juntar contas</h2>
+          <div class="hint" id="guardFormHint">Escolha as contas do mesmo vencimento e guarde aos poucos.</div>
+        </div></div>
+        <div class="type-seg" id="guardKindSeg" role="group" aria-label="Tipo de guardado" style="grid-template-columns:1fr 1fr">
+          <button type="button" data-guard-kind="contas" class="active">Contas juntas</button>
+          <button type="button" data-guard-kind="avulso">Avulso com meta</button>
+        </div>
+        <div class="form-grid mt">
+          <div class="field full">
+            <label for="gName">Nome do guardado</label>
+            <input id="gName" type="text" maxlength="70" placeholder="Ex.: Aluguel + Internet">
+            <span class="help">Se deixar em branco, o nome vem das contas escolhidas.</span>
+          </div>
+          <div class="field">
+            <label for="gMonth" id="gMonthLabel">Mês das contas</label>
+            <input id="gMonth" type="month">
+          </div>
+          <div class="field" id="gGoalField" style="display:none">
+            <label for="gGoal">Meta: quanto quer juntar (R$)</label>
+            <input id="gGoal" type="text" inputmode="decimal" placeholder="Ex.: 1.500,00">
+          </div>
+          <div class="field full" id="gBillsField">
+            <label>Contas que vão juntas (toque para escolher)</label>
+            <div class="guard-pick" id="guardBillPicker"></div>
+            <span class="help">Precisa juntar é a soma do que falta pagar dessas contas no mês escolhido. Conta nova? Cadastre primeiro em Contas.</span>
+          </div>
+        </div>
+        <div class="guard-form-summary" id="guardFormSummary"></div>
+        <div class="guard-acts">
+          <button class="btn btn-ghost" type="button" id="guardFormCancel">Cancelar</button>
+          <button class="btn btn-gold" type="submit" id="guardFormSave">Salvar guardado</button>
+        </div>
+      </form>
+      <div id="guardadoRows"></div>
+    </section>
+
     <!-- ============ MAIS ============ -->
     <section class="view" id="view-mais">
       <h2 class="section-title">Mais</h2>
+      <p class="offline-note"><strong>Funciona sem internet · dados neste aparelho.</strong></p>
       <div class="mais-list">
+        <button type="button" data-goto="guardar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Guardar<span class="m-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
         <button type="button" data-goto="lancamentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1" fill="currentColor"/><circle cx="3.5" cy="12" r="1" fill="currentColor"/><circle cx="3.5" cy="18" r="1" fill="currentColor"/></svg>Lançamentos<span class="m-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
         <button type="button" data-goto="monitorar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>Monitorar<span class="m-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
         <button type="button" data-goto="cartoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Cartões<span class="m-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
@@ -1852,7 +1970,7 @@
     <div class="card mt backup-card">
       <div class="card-head"><div>
         <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Backup e arquivo</h2>
-        <div class="hint">Seus lançamentos ficam salvos só neste navegador, neste aparelho. Guarde uma cópia de vez em quando.</div>
+        <div class="hint">Funciona sem internet · dados neste aparelho. Guarde uma cópia de vez em quando para não perder nada.</div>
       </div></div>
       <div class="mb-actions">
         <button class="btn" id="btnExportM">Backup (exportar)</button>
@@ -1928,8 +2046,9 @@
       <div class="seg" id="payWallet" role="group" aria-labelledby="payWalletLabel">
         <button type="button" data-pay-wallet="pessoal" aria-pressed="true">Pessoal</button>
         <button type="button" data-pay-wallet="empresa" aria-pressed="false"><span class="company-label">Empresa</span></button>
+        <button type="button" data-pay-wallet="guardado" id="payWalletGuardado" aria-pressed="false" style="display:none">Guardado</button>
       </div>
-      <span class="help">É dessa carteira que o valor sai e é nela que o pagamento fica lançado.</span>
+      <span class="help" id="payWalletHelp">É dessa carteira que o valor sai e é nela que o pagamento fica lançado.</span>
     </div>
     <div class="field">
       <label for="payDate">Data do pagamento</label>
@@ -1940,6 +2059,38 @@
     <div class="actions">
       <button type="button" class="btn btn-ghost" id="payCancel">Cancelar</button>
       <button type="submit" class="btn btn-gold" id="payConfirm">Confirmar pagamento</button>
+    </div>
+  </form>
+</div>
+
+
+<div class="overlay" id="guardMoveOverlay" role="dialog" aria-modal="true" aria-labelledby="guardMoveTitle">
+  <form class="modal" id="guardMoveForm" autocomplete="off">
+    <h3 id="guardMoveTitle">Guardar valor</h3>
+    <p class="sub" id="guardMoveSub"></p>
+    <div class="field">
+      <label for="guardMoveAmount">Valor (R$)</label>
+      <input id="guardMoveAmount" type="text" inputmode="decimal" placeholder="Ex.: 200,00">
+      <div class="pay-quick" role="group" aria-label="Atalhos de valor">
+        <button type="button" id="guardMoveQuick">Falta tudo</button>
+      </div>
+    </div>
+    <div class="field">
+      <label id="guardMoveWalletLabel">Carteira</label>
+      <div class="seg" id="guardMoveWallet" role="group" aria-labelledby="guardMoveWalletLabel">
+        <button type="button" data-guard-wallet="pessoal" aria-pressed="true">Pessoal</button>
+        <button type="button" data-guard-wallet="empresa" aria-pressed="false"><span class="company-label">Empresa</span></button>
+      </div>
+      <span class="help" id="guardMoveWalletHelp"></span>
+    </div>
+    <div class="field">
+      <label for="guardMoveDate">Data</label>
+      <input id="guardMoveDate" type="date" required>
+    </div>
+    <div class="pay-note" id="guardMoveNote"></div>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" id="guardMoveCancel">Cancelar</button>
+      <button type="submit" class="btn btn-gold" id="guardMoveConfirm">Guardar</button>
     </div>
   </form>
 </div>
@@ -2026,7 +2177,7 @@
       historico: [], lastSavedSig:"", lastLaunchedSig:""
     };
   }
-  function blankState(){ return { entries:[], bills:[], cards:[], goal:{label:"", amount:0}, divisao:defaultDivisao() }; }
+  function blankState(){ return { entries:[], bills:[], cards:[], goal:{label:"", amount:0}, divisao:defaultDivisao(), guardados:[] }; }
   function migrateWallet(data){
     if (!data) return blankState();
     (data.entries||[]).forEach(function(e){ if (e.wallet !== "pessoal") e.wallet = "empresa"; });
@@ -2043,7 +2194,8 @@
         }).map(function(pay){
           return { id: String(pay.id || ""), date: String(pay.date || ""), amount: Math.round(Number(pay.amount)*100)/100, entryId: String(pay.entryId || ""),
             wallet: pay.wallet === "pessoal" || pay.wallet === "empresa" ? pay.wallet
-              : (entryWalletById[pay.entryId] || entryWalletById[pay.id] || b.wallet) };
+              : (entryWalletById[pay.entryId] || entryWalletById[pay.id] || b.wallet),
+            source: pay.source === "guardado" ? "guardado" : "", guardadoId: String(pay.guardadoId || "") };
         });
       });
     });
@@ -2064,6 +2216,25 @@
     if (!Array.isArray(data.divisao.historico)) data.divisao.historico = [];
     if (typeof data.divisao.lastSavedSig !== "string") data.divisao.lastSavedSig = "";
     if (typeof data.divisao.lastLaunchedSig !== "string") data.divisao.lastLaunchedSig = "";
+    if (!Array.isArray(data.guardados)) data.guardados = [];
+    data.guardados = data.guardados.filter(function(g){ return g && typeof g === "object"; }).map(function(g){
+      return {
+        id: /^[A-Za-z0-9_-]{1,64}$/.test(String(g.id||"")) ? String(g.id) : uid(), name: String(g.name || "Guardado").slice(0,70),
+        kind: g.kind === "avulso" ? "avulso" : "contas",
+        billIds: Array.isArray(g.billIds) ? g.billIds.map(String).filter(function(x){ return /^[A-Za-z0-9_-]{1,64}$/.test(x); }) : [],
+        month: /^\d{4}-\d{2}$/.test(String(g.month||"")) ? String(g.month) : "",
+        goal: Math.max(0, Math.round((Number(g.goal)||0)*100)/100),
+        created: Number(g.created) || Date.now(),
+        movements: (Array.isArray(g.movements) ? g.movements : []).filter(function(m){
+          return m && ["guardar","retirar","usar"].indexOf(m.type) >= 0 && Number(m.amount) > 0;
+        }).map(function(m){
+          return { id: /^[A-Za-z0-9_-]{1,64}$/.test(String(m.id||"")) ? String(m.id) : uid(), type: m.type, amount: Math.round(Number(m.amount)*100)/100,
+            date: String(m.date || ""), wallet: m.wallet === "empresa" ? "empresa" : "pessoal",
+            note: String(m.note || ""), billId: String(m.billId || ""), billMonth: String(m.billMonth || ""),
+            paymentId: String(m.paymentId || ""), entryId: String(m.entryId || "") };
+        })
+      };
+    });
     return data;
   }
   var storageOK = true;
@@ -2214,12 +2385,12 @@
   function billPaymentsList(bill, month){
     if (bill.payments && Array.isArray(bill.payments[month])) {
       return bill.payments[month].filter(function(pay){ return pay && Number(pay.amount) > 0; })
-        .map(function(pay){ return { id: pay.id || pay.entryId || "", date: pay.date || "", amount: round2(pay.amount), entryId: pay.entryId || "", wallet: paymentWallet(bill, pay) }; })
+        .map(function(pay){ return { id: pay.id || pay.entryId || "", date: pay.date || "", amount: round2(pay.amount), entryId: pay.entryId || "", wallet: paymentWallet(bill, pay), source: pay.source === "guardado" ? "guardado" : "", guardadoId: pay.guardadoId || "" }; })
         .sort(function(a,b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
     }
     var entries = state.entries.filter(function(e){ return e.billRef === bill.id && e.billMonth === month; });
     if (entries.length) {
-      return entries.map(function(e){ return { id: e.id, date: e.date, amount: round2(e.amount), entryId: e.id, wallet: e.wallet === "empresa" ? "empresa" : "pessoal" }; })
+      return entries.map(function(e){ return { id: e.id, date: e.date, amount: round2(e.amount), entryId: e.id, wallet: e.wallet === "empresa" ? "empresa" : "pessoal", source: e.guardadoId ? "guardado" : "", guardadoId: e.guardadoId || "" }; })
         .sort(function(a,b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
     }
     if (bill.paid && bill.paid[month]) {
@@ -2341,7 +2512,7 @@
   function prazoBadge(o){
     var clock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
     if (o.paid) {
-      var origemUnica = o.payments.length === 1 ? " · de " + esc(walletName(o.payments[0].wallet)) : "";
+      var origemUnica = o.payments.length === 1 ? (o.payments[0].source === "guardado" ? " · do guardado" : " · de " + esc(walletName(o.payments[0].wallet))) : "";
       return '<span class="prazo green">' + clock + (o.paidDate ? "Paga em " + fmtDate(o.paidDate) : "Paga") + origemUnica + '</span>';
     }
     if (o.partial) {
@@ -2360,7 +2531,7 @@
     return '<div class="bill-history"><div class="bh-title">Pagamentos feitos</div>'
       + o.payments.map(function(pay){
           return '<div class="bh-row"><span>' + (pay.date ? fmtDate(pay.date) : "sem data") + '</span>'
-            + '<span class="bh-src">de ' + esc(walletName(pay.wallet)) + '</span>'
+            + '<span class="bh-src">' + (pay.source === "guardado" ? "do guardado" : "de " + esc(walletName(pay.wallet))) + '</span>'
             + '<span class="bh-amt">' + fmt(pay.amount) + '</span>'
             + '<button type="button" class="bh-undo" data-unpay-one="' + b.id + '" data-month="' + o.month
             + '" data-payment="' + esc(pay.id || pay.entryId) + '" aria-label="Desfazer pagamento de ' + fmt(pay.amount)
@@ -2443,6 +2614,478 @@
     }).join("");
   }
 
+  /* ---------- guardar: juntar contas e guardar o dinheiro ---------- */
+  function guardadosList(){
+    if (!Array.isArray(state.guardados)) state.guardados = [];
+    return state.guardados;
+  }
+  function guardadoById(id){
+    return guardadosList().filter(function(g){ return g.id === id; })[0] || null;
+  }
+  function guardadoBalance(g, wallet){
+    var total = 0;
+    (g.movements || []).forEach(function(m){
+      if (wallet && m.wallet !== wallet) return;
+      total += m.type === "guardar" ? m.amount : -m.amount;
+    });
+    return round2(total);
+  }
+  function totalGuardado(){
+    var total = 0;
+    guardadosList().forEach(function(g){
+      total += walletFilter === "tudo" ? guardadoBalance(g) : guardadoBalance(g, walletFilter);
+    });
+    return round2(total);
+  }
+  function guardadoBillItems(g){
+    return (g.billIds || []).map(function(id){
+      var bill = state.bills.filter(function(b){ return b.id === id; })[0] || null;
+      return { bill: bill, occ: bill && g.month ? billOccurrence(bill, g.month) : null };
+    });
+  }
+  function guardadoPrecisa(g){
+    if (g.kind === "avulso") return round2(g.goal || 0);
+    var total = 0;
+    guardadoBillItems(g).forEach(function(it){ if (it.occ) total += it.occ.remaining; });
+    return round2(total);
+  }
+  function guardadoDueLabel(g){
+    if (g.kind === "avulso") return g.month ? "meta para " + monthLabel(g.month) : "meta sem mês definido";
+    var dues = [];
+    guardadoBillItems(g).forEach(function(it){ if (it.occ) dues.push(it.occ.due); });
+    if (!dues.length) return g.month ? monthLabel(g.month) : "";
+    dues.sort();
+    var dias = dues.map(function(d){ return Number(d.slice(8,10)); });
+    var mesmoDia = dias.every(function(d){ return d === dias[0]; });
+    return (mesmoDia ? "vence dia " + dias[0] : "vence " + dues.map(fmtDate).join(" e "))
+      + (g.month ? " · " + monthLabel(g.month) : "");
+  }
+  function linkedGuardado(billId, month){
+    var cands = guardadosList().filter(function(g){
+      return g.kind === "contas" && g.month === month && (g.billIds || []).indexOf(billId) >= 0
+        && guardadoBalance(g) > 0.004;
+    });
+    cands.sort(function(a,b){ return guardadoBalance(b) - guardadoBalance(a); });
+    return cands[0] || null;
+  }
+  function removeGuardadoUse(paymentKey, entryId){
+    guardadosList().forEach(function(g){
+      g.movements = (g.movements || []).filter(function(m){
+        return !(m.type === "usar" && ((paymentKey && m.paymentId === paymentKey) || (entryId && m.entryId === entryId)));
+      });
+    });
+  }
+  function allocateGuardadoUse(g, amount, date, bill, month, paymentId, entryId){
+    var falta = round2(amount);
+    ["pessoal","empresa"].sort(function(a,b){ return guardadoBalance(g,b) - guardadoBalance(g,a); })
+      .forEach(function(w){
+        if (falta <= 0.004) return;
+        var disp = Math.max(0, guardadoBalance(g, w));
+        var parte = round2(Math.min(disp, falta));
+        if (parte <= 0.004) return;
+        g.movements.push({ id: uid(), type: "usar", amount: parte, date: date, wallet: w,
+          note: bill.desc, billId: bill.id, billMonth: month, paymentId: paymentId, entryId: entryId });
+        falta = round2(falta - parte);
+      });
+    if (falta > 0.004) {
+      g.movements.push({ id: uid(), type: "usar", amount: falta, date: date,
+        wallet: bill.wallet === "empresa" ? "empresa" : "pessoal",
+        note: bill.desc, billId: bill.id, billMonth: month, paymentId: paymentId, entryId: entryId });
+    }
+  }
+
+  var guardForm = { editingId: null, kind: "contas", selected: {} };
+  function guardFormMonth(){ return $("gMonth").value || viewMonth; }
+  function renderGuardBillPicker(){
+    var month = guardFormMonth();
+    var bills = state.bills.slice().sort(function(a,b){ return (a.dueDay||1) - (b.dueDay||1); });
+    if (!bills.length) {
+      $("guardBillPicker").innerHTML = '<p class="hint">Nenhuma conta cadastrada ainda. Cadastre Aluguel, Internet e as outras em Contas (ou em Anotar &gt; Conta a pagar) e volte aqui para juntar.</p>';
+      return;
+    }
+    $("guardBillPicker").innerHTML = bills.map(function(b){
+      var occ = billOccurrence(b, month);
+      var sel = !!guardForm.selected[b.id];
+      var meta = occ
+        ? "Vence " + fmtDate(occ.due) + " · " + esc(walletName(b.wallet))
+          + (occ.paid ? " · já paga" : occ.partial ? " · parcial, falta " + fmt(occ.remaining) : "")
+        : "Sem vencimento em " + monthLabel(month) + " · " + esc(walletName(b.wallet));
+      var valor = occ ? occ.remaining : b.amount;
+      return '<button type="button" data-guard-bill="' + esc(b.id) + '" class="' + (sel ? "selected" : "")
+        + '" aria-pressed="' + (sel ? "true" : "false") + '">'
+        + '<span class="pk-check" aria-hidden="true">' + ICO.check + '</span>'
+        + '<span class="info"><span class="desc">' + esc(b.desc) + '</span><br><span class="meta">' + meta + '</span></span>'
+        + '<span class="amount">' + fmt(valor) + '</span></button>';
+    }).join("");
+  }
+  function guardFormPrecisa(){
+    if (guardForm.kind === "avulso") {
+      var meta = parseMoney($("gGoal").value);
+      return meta > 0 ? round2(meta) : 0;
+    }
+    var month = guardFormMonth(), total = 0, n = 0;
+    Object.keys(guardForm.selected).forEach(function(id){
+      if (!guardForm.selected[id]) return;
+      n++;
+      var bill = state.bills.filter(function(b){ return b.id === id; })[0];
+      var occ = bill ? billOccurrence(bill, month) : null;
+      if (occ) total += occ.remaining;
+    });
+    return { total: round2(total), n: n };
+  }
+  function updateGuardForm(){
+    document.querySelectorAll("#guardKindSeg button").forEach(function(b){
+      b.classList.toggle("active", b.dataset.guardKind === guardForm.kind);
+      b.disabled = !!guardForm.editingId;
+    });
+    $("gBillsField").style.display = guardForm.kind === "contas" ? "" : "none";
+    $("gGoalField").style.display = guardForm.kind === "avulso" ? "" : "none";
+    $("gMonthLabel").textContent = guardForm.kind === "contas" ? "Mês das contas" : "Mês da meta (opcional)";
+    $("guardFormTitle").textContent = guardForm.editingId ? "Editar guardado"
+      : guardForm.kind === "contas" ? "Juntar contas" : "Guardado avulso";
+    $("guardFormHint").textContent = guardForm.kind === "contas"
+      ? "Escolha duas ou mais contas — ex.: Aluguel + Internet do dia 10 — e guarde aos poucos até completar."
+      : "Uma meta sua, sem conta ligada: viagem, reserva, o que quiser juntar.";
+    if (guardForm.kind === "contas") {
+      renderGuardBillPicker();
+      var p = guardFormPrecisa();
+      $("guardFormSummary").innerHTML = p.n
+        ? p.n + (p.n === 1 ? " conta escolhida" : " contas escolhidas") + " · precisa juntar <strong>" + fmt(p.total) + "</strong> em " + esc(monthLabel(guardFormMonth())) + "."
+        : "Toque nas contas que vencem juntas para escolher.";
+    } else {
+      var meta = guardFormPrecisa();
+      $("guardFormSummary").innerHTML = meta > 0
+        ? "Precisa juntar <strong>" + fmt(meta) + "</strong>."
+        : "Informe quanto você quer juntar.";
+    }
+  }
+  function openGuardadoForm(kind, editing){
+    guardForm.editingId = editing ? editing.id : null;
+    guardForm.kind = editing ? editing.kind : kind;
+    guardForm.selected = {};
+    if (editing) (editing.billIds || []).forEach(function(id){ guardForm.selected[id] = true; });
+    $("gName").value = editing ? editing.name : "";
+    $("gMonth").value = editing && editing.month ? editing.month : viewMonth;
+    $("gGoal").value = editing && editing.goal > 0 ? moneyInput(editing.goal) : "";
+    $("guardadoFormCard").style.display = "";
+    updateGuardForm();
+    $("guardadoFormCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("gName").focus();
+  }
+  function closeGuardadoForm(){
+    guardForm.editingId = null; guardForm.selected = {};
+    $("guardadoFormCard").style.display = "none";
+  }
+  $("guardKindSeg").addEventListener("click", function(ev){
+    var b = ev.target.closest("button[data-guard-kind]");
+    if (!b || guardForm.editingId) return;
+    guardForm.kind = b.dataset.guardKind;
+    updateGuardForm();
+  });
+  $("guardBillPicker").addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-guard-bill]");
+    if (!b) return;
+    guardForm.selected[b.dataset.guardBill] = !guardForm.selected[b.dataset.guardBill];
+    updateGuardForm();
+  });
+  $("gMonth").addEventListener("change", updateGuardForm);
+  $("gGoal").addEventListener("input", updateGuardForm);
+  $("guardFormCancel").addEventListener("click", closeGuardadoForm);
+  $("guardadoFormCard").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var month = $("gMonth").value || "";
+    var billIds = Object.keys(guardForm.selected).filter(function(id){ return guardForm.selected[id]; });
+    var goal = 0;
+    if (guardForm.kind === "contas") {
+      if (billIds.length < 2) { toast("Escolha pelo menos duas contas para juntar — ex.: Aluguel + Internet."); return; }
+      if (!month) { toast("Escolha o mês das contas."); return; }
+    } else {
+      goal = round2(parseMoney($("gGoal").value));
+      if (!(goal > 0)) { toast("Informe a meta: quanto você quer juntar."); $("gGoal").focus(); return; }
+    }
+    var name = $("gName").value.trim();
+    if (!name) {
+      name = guardForm.kind === "avulso" ? "Guardado avulso"
+        : billIds.map(function(id){
+            var bill = state.bills.filter(function(b){ return b.id === id; })[0];
+            return bill ? bill.desc : "";
+          }).filter(Boolean).join(" + ");
+    }
+    if (guardForm.editingId) {
+      var g = guardadoById(guardForm.editingId);
+      if (g) { g.name = name; g.billIds = billIds; g.month = month; g.goal = goal; }
+      toast("Guardado atualizado: " + name + ".");
+    } else {
+      guardadosList().push({ id: uid(), name: name, kind: guardForm.kind, billIds: billIds,
+        month: month, goal: goal, created: Date.now(), movements: [] });
+      toast("Guardado criado: " + name + ". Toque em Guardar valor para começar a juntar.");
+    }
+    closeGuardadoForm();
+    save(); render();
+  });
+
+  function guardadoCard(g){
+    var precisa = guardadoPrecisa(g);
+    var guardou = guardadoBalance(g);
+    var falta = Math.max(0, round2(precisa - guardou));
+    var sobra = Math.max(0, round2(guardou - precisa));
+    var pct = precisa > 0 ? Math.min(100, Math.round(guardou / precisa * 100)) : (guardou > 0 ? 100 : 0);
+    var completo = precisa > 0 && falta <= 0.004;
+    var badge = g.kind === "contas" && precisa <= 0.004
+      ? '<span class="badge green">contas pagas</span>'
+      : completo ? '<span class="badge green">completo</span>'
+      : '<span class="badge amber">falta ' + fmt(falta) + '</span>';
+    var porCarteira = ["pessoal","empresa"].map(function(w){
+      var v = guardadoBalance(g, w);
+      return v > 0.004 ? esc(walletName(w)) + " " + fmt(v) : "";
+    }).filter(Boolean).join(" · ");
+    var html = '<div class="card guard-card"><div class="guard-head"><div class="g-info">'
+      + '<h2>' + esc(g.name) + badge + '</h2>'
+      + '<div class="guard-meta">' + esc(guardadoDueLabel(g))
+      + (porCarteira ? " · guardado de " + porCarteira : "") + '</div></div>'
+      + '<button class="icon-btn" type="button" data-guard-edit="' + esc(g.id) + '" aria-label="Editar guardado ' + esc(g.name) + '">' + ICO.pencil + '</button>'
+      + '<button class="icon-btn" type="button" data-guard-del="' + esc(g.id) + '" aria-label="Apagar guardado ' + esc(g.name) + '">' + ICO.trash + '</button>'
+      + '</div>'
+      + '<div class="guard-trio">'
+      + '<div class="box"><div class="t">Precisa juntar</div><div class="v">' + fmt(precisa) + '</div></div>'
+      + '<div class="box"><div class="t">Já guardou</div><div class="v goldv">' + fmt(guardou) + '</div></div>'
+      + '<div class="box"><div class="t">' + (sobra > 0.004 ? "Sobra" : "Falta") + '</div><div class="v '
+      + (falta > 0.004 ? "negv" : "pos") + '">' + fmt(sobra > 0.004 ? sobra : falta) + '</div></div>'
+      + '</div>'
+      + '<div class="bar"><div style="width:' + pct + '%"></div></div>'
+      + '<div class="bar-note">' + (precisa <= 0.004
+          ? (g.kind === "contas" ? "Essas contas já estão pagas neste mês." : "Defina uma meta para acompanhar.")
+          : completo ? "Pronto: o dinheiro dessas contas já está guardado. Ao pagar, escolha Tirar de onde? &gt; Guardado."
+          : "Você já guardou " + pct + "% — faltam " + fmt(falta) + ".") + '</div>';
+    if (g.kind === "contas") {
+      html += '<div class="guard-bills">' + guardadoBillItems(g).map(function(it){
+        if (!it.bill) return '<div class="guard-bill-row"><div class="info"><div class="desc">Conta apagada</div></div></div>';
+        var b = it.bill, o = it.occ;
+        var meta = o ? "Vence " + fmtDate(o.due) + " · " + esc(walletName(b.wallet))
+            + (o.paid ? " · paga" : o.partial ? " · parcial" : "")
+          : "Sem vencimento neste mês · " + esc(walletName(b.wallet));
+        var row = '<div class="guard-bill-row"><div class="info"><div class="desc">' + esc(b.desc) + '</div>'
+          + '<div class="meta">' + meta + '</div></div>'
+          + '<div class="amount">' + fmt(o ? o.remaining : b.amount) + '</div>';
+        if (o && !o.paid) row += '<button class="btn btn-sm btn-gold" type="button" data-pay="' + esc(b.id) + '" data-month="' + esc(o.month) + '">' + ICO.check + (o.partial ? " Pagar o resto" : " Pagar") + '</button>';
+        return row + '</div>';
+      }).join("") + '</div>';
+    }
+    html += '<div class="guard-acts">'
+      + '<button class="btn btn-gold" type="button" data-guard-move="guardar" data-gid="' + esc(g.id) + '">Guardar valor</button>'
+      + '<button class="btn" type="button" data-guard-move="retirar" data-gid="' + esc(g.id) + '"' + (guardou <= 0.004 ? " disabled" : "") + '>Retirar</button>'
+      + '<button class="btn btn-ghost" type="button" data-guard-repeat="' + esc(g.id) + '">Repetir próximo mês</button>'
+      + '<button class="btn btn-ghost" type="button" data-guard-hist="' + esc(g.id) + '" aria-expanded="false">Histórico</button>'
+      + '</div>';
+    var movs = (g.movements || []).map(function(m,i){ return { m:m, i:i }; })
+      .sort(function(a,b){
+        return a.m.date < b.m.date ? 1 : a.m.date > b.m.date ? -1 : b.i - a.i;
+      }).map(function(x){ return x.m; });
+    html += '<div class="guard-hist" id="guardHist-' + esc(g.id) + '"><div class="bh-title">Histórico do guardado</div>'
+      + (movs.length ? movs.map(function(m){
+          var rotulo = m.type === "guardar" ? "Guardou" : m.type === "retirar" ? "Retirou"
+            : "Usou para pagar " + (m.note || "conta");
+          var desfazer = m.type === "usar"
+            ? '<button type="button" class="bh-undo" data-guard-undo-use="' + esc(g.id) + '" data-bill="' + esc(m.billId)
+              + '" data-month="' + esc(m.billMonth) + '" data-payment="' + esc(m.paymentId) + '">Desfazer</button>'
+            : '<button type="button" class="bh-undo" data-guard-undo="' + esc(g.id) + '" data-mid="' + esc(m.id) + '">Desfazer</button>';
+          return '<div class="bh-row"><span>' + (m.date ? fmtDate(m.date) : "sem data") + '</span>'
+            + '<span class="bh-src">' + esc(rotulo) + ' · ' + esc(walletName(m.wallet)) + '</span>'
+            + '<span class="bh-amt">' + (m.type === "guardar" ? "+" : "−") + ' ' + fmt(m.amount) + '</span>'
+            + desfazer + '</div>';
+        }).join("")
+        : '<p class="hint">Nada guardado ainda. Toque em Guardar valor e anote quanto separou hoje.</p>')
+      + '</div></div>';
+    return html;
+  }
+  function renderGuardados(){
+    var list = guardadosList().slice().sort(function(a,b){
+      var ma = a.month || "9999-99", mb = b.month || "9999-99";
+      return ma < mb ? -1 : ma > mb ? 1 : (a.created||0) - (b.created||0);
+    });
+    var total = totalGuardado();
+    var precisaTotal = 0, faltaTotal = 0;
+    list.forEach(function(g){
+      precisaTotal += guardadoPrecisa(g);
+      faltaTotal += Math.max(0, round2(guardadoPrecisa(g) - guardadoBalance(g)));
+    });
+    var s = stats(viewMonth);
+    $("guardadoSummary").innerHTML =
+      '<div class="stat"><span class="k">Total guardado' + (walletFilter === "tudo" ? "" : " · " + esc(walletName(walletFilter))) + '</span><span class="v goldv">' + fmt(total) + '</span></div>'
+      + '<div class="stat"><span class="k">Saldo livre de ' + esc(monthLabel(viewMonth)) + '</span><span class="v">' + fmt(round2(s.saldo - total)) + '<small>saldo do mês menos o guardado</small></span></div>'
+      + '<div class="stat"><span class="k">Precisa juntar (todos)</span><span class="v">' + fmt(round2(precisaTotal)) + '<small>falta ' + fmt(round2(faltaTotal)) + '</small></span></div>';
+    $("guardadoRows").innerHTML = list.length
+      ? list.map(guardadoCard).join("")
+      : '<div class="card"><div class="empty"><div class="big">Nenhum guardado ainda</div>'
+        + '<p>Junte duas contas do mesmo dia — ex.: Aluguel + Internet do dia 10 — e vá guardando o dinheiro aos poucos até completar.</p>'
+        + '<button class="btn btn-gold btn-sm" type="button" data-guard-new="contas">Juntar contas</button></div></div>';
+    if ($("guardadoFormCard").style.display !== "none" && guardForm.kind === "contas") renderGuardBillPicker();
+  }
+
+  /* guardar / retirar */
+  var pendingGuardMove = null;
+  function setGuardMoveWallet(w){
+    if (!pendingGuardMove) return;
+    pendingGuardMove.wallet = w === "empresa" ? "empresa" : "pessoal";
+    document.querySelectorAll("#guardMoveWallet button").forEach(function(b){
+      var on = b.dataset.guardWallet === pendingGuardMove.wallet;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    updateGuardMoveNote();
+  }
+  function updateGuardMoveNote(){
+    if (!pendingGuardMove) return;
+    var g = guardadoById(pendingGuardMove.gid);
+    if (!g) return;
+    var amount = round2(parseMoney($("guardMoveAmount").value));
+    var precisa = guardadoPrecisa(g), guardou = guardadoBalance(g);
+    var falta = Math.max(0, round2(precisa - guardou));
+    if (pendingGuardMove.type === "guardar") {
+      $("guardMoveWalletHelp").textContent = "De qual carteira esse dinheiro está sendo separado.";
+      $("guardMoveNote").innerHTML = amount > 0
+        ? "Guardando <strong>" + fmt(amount) + "</strong> de <strong>" + esc(walletName(pendingGuardMove.wallet))
+          + "</strong>: já guardou vai para <strong>" + fmt(round2(guardou + amount)) + "</strong>"
+          + (precisa > 0 ? (amount >= falta ? " — completa o que precisa juntar." : ", faltando " + fmt(round2(falta - amount)) + ".") : ".")
+          + " O saldo não muda; esse valor só sai do saldo livre."
+        : "Informe quanto você separou hoje. Precisa juntar " + fmt(precisa) + ", já guardou " + fmt(guardou) + ", falta " + fmt(falta) + ".";
+    } else {
+      var disp = guardadoBalance(g, pendingGuardMove.wallet);
+      $("guardMoveWalletHelp").textContent = "Guardado de " + walletName(pendingGuardMove.wallet) + ": " + fmt(disp) + ".";
+      $("guardMoveNote").innerHTML = amount > 0
+        ? (amount > disp + 0.004
+            ? "Só há <strong>" + fmt(disp) + "</strong> guardado de <strong>" + esc(walletName(pendingGuardMove.wallet)) + "</strong>. Ajuste o valor ou troque a carteira."
+            : "Retirando <strong>" + fmt(amount) + "</strong>: volta para o saldo livre de <strong>" + esc(walletName(pendingGuardMove.wallet)) + "</strong> e o guardado fica com " + fmt(round2(guardou - amount)) + ".")
+        : "Informe quanto quer tirar do guardado. Guardado total: " + fmt(guardou) + ".";
+    }
+  }
+  function openGuardMove(gid, type){
+    var g = guardadoById(gid);
+    if (!g) return;
+    var precisa = guardadoPrecisa(g), guardou = guardadoBalance(g);
+    var falta = Math.max(0, round2(precisa - guardou));
+    pendingGuardMove = { gid: gid, type: type, wallet: "pessoal" };
+    var maior = guardadoBalance(g, "empresa") > guardadoBalance(g, "pessoal") ? "empresa" : "pessoal";
+    $("guardMoveTitle").textContent = (type === "guardar" ? "Guardar valor: " : "Retirar do guardado: ") + g.name;
+    $("guardMoveSub").textContent = "Precisa juntar " + fmt(precisa) + " · já guardou " + fmt(guardou)
+      + " · falta " + fmt(falta) + " · " + guardadoDueLabel(g) + ".";
+    $("guardMoveAmount").value = type === "guardar" && falta > 0 ? moneyInput(falta) : "";
+    $("guardMoveQuick").textContent = type === "guardar" ? "Falta tudo · " + fmt(falta) : "Tudo guardado · " + fmt(guardou);
+    $("guardMoveQuick").style.display = (type === "guardar" ? falta : guardou) > 0.004 ? "" : "none";
+    $("guardMoveWalletLabel").textContent = type === "guardar" ? "Separar de onde?" : "Devolver para onde?";
+    $("guardMoveConfirm").textContent = type === "guardar" ? "Guardar" : "Retirar";
+    $("guardMoveDate").value = todayStr;
+    setGuardMoveWallet(type === "retirar" ? maior : (walletFilter === "empresa" ? "empresa" : "pessoal"));
+    $("guardMoveOverlay").classList.add("open");
+    $("guardMoveAmount").focus();
+    $("guardMoveAmount").select();
+  }
+  $("guardMoveAmount").addEventListener("input", updateGuardMoveNote);
+  $("guardMoveWallet").addEventListener("click", function(ev){
+    var b = ev.target.closest("button[data-guard-wallet]");
+    if (b) setGuardMoveWallet(b.dataset.guardWallet);
+  });
+  $("guardMoveQuick").addEventListener("click", function(){
+    if (!pendingGuardMove) return;
+    var g = guardadoById(pendingGuardMove.gid);
+    if (!g) return;
+    var valor = pendingGuardMove.type === "guardar"
+      ? Math.max(0, round2(guardadoPrecisa(g) - guardadoBalance(g)))
+      : guardadoBalance(g, pendingGuardMove.wallet);
+    $("guardMoveAmount").value = moneyInput(valor);
+    updateGuardMoveNote(); $("guardMoveAmount").focus();
+  });
+  $("guardMoveCancel").addEventListener("click", function(){
+    $("guardMoveOverlay").classList.remove("open"); pendingGuardMove = null;
+  });
+  $("guardMoveOverlay").addEventListener("click", function(ev){
+    if (ev.target === this) { this.classList.remove("open"); pendingGuardMove = null; }
+  });
+  $("guardMoveForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    if (!pendingGuardMove) return;
+    var g = guardadoById(pendingGuardMove.gid);
+    if (!g) return;
+    var amount = round2(parseMoney($("guardMoveAmount").value));
+    if (!(amount > 0)) { toast("Informe o valor."); $("guardMoveAmount").focus(); return; }
+    if (pendingGuardMove.type === "retirar" && amount > guardadoBalance(g, pendingGuardMove.wallet) + 0.004) {
+      toast("Só há " + fmt(guardadoBalance(g, pendingGuardMove.wallet)) + " guardado de " + walletName(pendingGuardMove.wallet) + ".");
+      return;
+    }
+    var date = $("guardMoveDate").value || todayStr;
+    g.movements.push({ id: uid(), type: pendingGuardMove.type, amount: amount, date: date,
+      wallet: pendingGuardMove.wallet, note: "", billId: "", billMonth: "", paymentId: "", entryId: "" });
+    var type = pendingGuardMove.type, wallet = pendingGuardMove.wallet;
+    $("guardMoveOverlay").classList.remove("open");
+    pendingGuardMove = null;
+    save(); render();
+    var falta = Math.max(0, round2(guardadoPrecisa(g) - guardadoBalance(g)));
+    toast(type === "guardar"
+      ? "Guardado: " + fmt(amount) + " de " + walletName(wallet) + " para " + g.name
+        + (falta > 0.004 ? ". Ainda falta " + fmt(falta) + "." : ". Completo!")
+      : "Retirado " + fmt(amount) + " do guardado " + g.name + " — voltou para o saldo livre de " + walletName(wallet) + ".");
+  });
+
+  function undoGuardMovement(gid, mid){
+    var g = guardadoById(gid);
+    if (!g) return;
+    var m = (g.movements || []).filter(function(x){ return x.id === mid; })[0];
+    if (!m) return;
+    if (m.type === "guardar" && guardadoBalance(g, m.wallet) - m.amount < -0.004) {
+      toast("Não dá para desfazer esse guardar: parte desse dinheiro já foi usada ou retirada.");
+      return;
+    }
+    g.movements = g.movements.filter(function(x){ return x.id !== mid; });
+    save(); render();
+    toast("Desfeito: " + (m.type === "guardar" ? "guardar" : "retirar") + " de " + fmt(m.amount) + " em " + g.name + ".");
+  }
+  function repeatGuardado(gid){
+    var g = guardadoById(gid);
+    if (!g) return;
+    var baseMonth = g.month || todayStr.slice(0,7);
+    var nextMonth = addMonths(baseMonth, 1);
+    var existe = guardadosList().filter(function(x){
+      return x.id !== g.id && x.month === nextMonth && x.kind === g.kind
+        && (x.billIds || []).slice().sort().join(",") === (g.billIds || []).slice().sort().join(",");
+    })[0];
+    if (existe) { toast("Já existe esse guardado em " + monthLabel(nextMonth) + ": " + existe.name + "."); return; }
+    var novo = { id: uid(), name: g.name, kind: g.kind, billIds: (g.billIds || []).slice(),
+      month: nextMonth, goal: g.goal || 0, created: Date.now(), movements: [] };
+    guardadosList().push(novo);
+    var sobra = Math.max(0, round2(guardadoBalance(g) - guardadoPrecisa(g)));
+    var transferido = 0;
+    if (sobra > 0.004) {
+      ["pessoal","empresa"].forEach(function(w){
+        if (sobra <= 0.004) return;
+        var parte = round2(Math.min(Math.max(0, guardadoBalance(g, w)), sobra));
+        if (parte <= 0.004) return;
+        g.movements.push({ id: uid(), type: "retirar", amount: parte, date: todayStr, wallet: w,
+          note: "levado para o próximo mês", billId: "", billMonth: "", paymentId: "", entryId: "" });
+        novo.movements.push({ id: uid(), type: "guardar", amount: parte, date: todayStr, wallet: w,
+          note: "sobra do mês anterior", billId: "", billMonth: "", paymentId: "", entryId: "" });
+        transferido = round2(transferido + parte);
+        sobra = round2(sobra - parte);
+      });
+    }
+    save(); render();
+    toast("Guardado repetido para " + monthLabel(nextMonth) + ": " + novo.name
+      + (transferido > 0 ? ". A sobra de " + fmt(transferido) + " já foi levada para ele." : ". Ele começa zerado, pronto para guardar de novo."));
+  }
+  function askDeleteGuardado(gid){
+    var g = guardadoById(gid);
+    if (!g) return;
+    var saldo = guardadoBalance(g);
+    askConfirm("Apagar guardado?",
+      "“" + g.name + "” sai da aba Guardar com todo o histórico."
+      + (saldo > 0.004 ? " Os " + fmt(saldo) + " guardados voltam para o saldo livre." : "")
+      + " As contas e os pagamentos já feitos continuam como estão.",
+      function(){
+        state.guardados = guardadosList().filter(function(x){ return x.id !== gid; });
+        save(); render(); toast("Guardado apagado: " + g.name + ".");
+      });
+  }
+
+
   /* ---------- render ---------- */
   function render(){
     if (!currentUser) return;
@@ -2458,6 +3101,10 @@
     $("heroSub").innerHTML = s.saldo >= 0
       ? 'saldo do mês — <span class="ok">no azul</span> <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 2.6 2.6L16.5 9" fill="none" stroke="var(--card)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
       : 'saldo do mês — <span class="bad">no vermelho</span>';
+    var guardadoTotal = totalGuardado();
+    $("heroGuardado").textContent = fmt(guardadoTotal);
+    $("heroLivre").textContent = fmt(round2(s.saldo - guardadoTotal));
+    $("heroLivre").className = "gs-v" + (s.saldo - guardadoTotal < 0 ? " negv" : "");
     $("tRecebi").textContent = fmt(s.inn);
     $("tGastei").textContent = fmt(s.out);
     $("tFalta").textContent = fmt(s.falta);
@@ -2611,6 +3258,7 @@
       + (list.length === 1 ? " lançamento" : " lançamentos") + ' · Recebi <span class="pos">' + fmt(lIn)
       + '</span> · Gastei <span class="negv">' + fmt(lOut) + "</span></div></div>";
 
+    renderGuardados();
     renderCards();
     renderMonitor(s);
     renderConta();
@@ -2994,10 +3642,11 @@
     document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("active", v.id === "view-" + view); });
     document.querySelectorAll("#nav button").forEach(function(b){ b.classList.toggle("active", b.dataset.view === view); });
     document.querySelectorAll("#bottomNav button").forEach(function(b){
-      var on = b.dataset.view === view || (b.dataset.view === "mais" && ["mais","lancamentos","monitorar","cartoes","resumo","conta"].indexOf(view) >= 0);
+      var on = b.dataset.view === view || (b.dataset.view === "mais" && ["mais","guardar","lancamentos","monitorar","cartoes","resumo","conta"].indexOf(view) >= 0);
       b.classList.toggle("active", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    if (view === "guardar") renderGuardados();
     if (view === "divisao") {
       if (!$("divDate").value) $("divDate").value = todayStr;
       renderDivisaoResult();
@@ -3056,6 +3705,26 @@
       if (g.dataset.openCal) setContasTab("calendario");
       return;
     }
+    var gn = ev.target.closest("[data-guard-new]");
+    if (gn) { goto("guardar"); openGuardadoForm(gn.dataset.guardNew, null); return; }
+    var gm = ev.target.closest("[data-guard-move]");
+    if (gm) { openGuardMove(gm.dataset.gid, gm.dataset.guardMove); return; }
+    var gh = ev.target.closest("[data-guard-hist]");
+    if (gh) {
+      var hist = $("guardHist-" + gh.dataset.guardHist);
+      if (hist) { var aberto = hist.classList.toggle("open"); gh.setAttribute("aria-expanded", aberto ? "true" : "false"); }
+      return;
+    }
+    var gu = ev.target.closest("[data-guard-undo]");
+    if (gu) { undoGuardMovement(gu.dataset.guardUndo, gu.dataset.mid); return; }
+    var guu = ev.target.closest("[data-guard-undo-use]");
+    if (guu) { unpayOnePayment(guu.dataset.bill, guu.dataset.month, guu.dataset.payment); return; }
+    var gr = ev.target.closest("[data-guard-repeat]");
+    if (gr) { repeatGuardado(gr.dataset.guardRepeat); return; }
+    var ge = ev.target.closest("[data-guard-edit]");
+    if (ge) { var gg = guardadoById(ge.dataset.guardEdit); if (gg) openGuardadoForm(gg.kind, gg); return; }
+    var gd = ev.target.closest("[data-guard-del]");
+    if (gd) { askDeleteGuardado(gd.dataset.guardDel); return; }
     var pay = ev.target.closest("[data-pay]");
     if (pay) { openPayBill(pay.dataset.pay, pay.dataset.month); return; }
     var bk = ev.target.closest("[data-backup-btn]");
@@ -3186,7 +3855,8 @@
   function moneyInput(v){ return round2(v).toLocaleString("pt-BR",{minimumFractionDigits:2, maximumFractionDigits:2}); }
   function setPayWallet(w){
     if (!pendingPay) return;
-    pendingPay.wallet = w === "empresa" ? "empresa" : "pessoal";
+    pendingPay.wallet = w === "guardado" && pendingPay.guardadoId ? "guardado"
+      : w === "empresa" ? "empresa" : "pessoal";
     document.querySelectorAll("#payWallet button").forEach(function(b){
       var on = b.dataset.payWallet === pendingPay.wallet;
       b.classList.toggle("active", on);
@@ -3196,8 +3866,29 @@
   function updatePayNote(){
     if (!pendingPay) return;
     var amount = parseMoney($("payAmount").value);
-    var origem = esc(walletName(pendingPay.wallet));
     var note = $("payNote"), btn = $("payConfirm");
+    if (pendingPay.wallet === "guardado") {
+      $("payWalletHelp").textContent = "Sai do dinheiro que você já guardou para essas contas; o saldo livre não muda.";
+      if (!(amount > 0)) {
+        note.innerHTML = "Informe quanto vai pagar com o <strong>guardado " + esc(pendingPay.guardadoName) + "</strong> (" + fmt(pendingPay.guardadoBalance) + " guardado). Pode ser uma <strong>entrada</strong> hoje e o resto depois.";
+        btn.textContent = "Confirmar pagamento";
+      } else if (round2(amount) > pendingPay.guardadoBalance + 0.004) {
+        note.innerHTML = "No guardado só há <strong>" + fmt(pendingPay.guardadoBalance) + "</strong>. Pague até esse valor com o guardado, ou troque Tirar de onde? para Pessoal/" + esc(companyName()) + ".";
+        btn.textContent = "Confirmar pagamento";
+      } else if (round2(amount) > pendingPay.remaining + 0.004) {
+        note.innerHTML = "Esse valor é maior do que falta (<strong>" + fmt(pendingPay.remaining) + "</strong>). Ajuste para no máximo esse valor.";
+        btn.textContent = "Confirmar pagamento";
+      } else if (round2(amount) >= pendingPay.remaining - 0.004) {
+        note.innerHTML = "Quita a conta com o <strong>guardado " + esc(pendingPay.guardadoName) + "</strong>: <strong>" + fmt(amount) + "</strong> sai do guardado, entra no “Já pago” e o <strong>saldo livre não muda</strong>. Se errar, use <strong>Desfazer</strong> — o valor volta para o guardado.";
+        btn.textContent = "Confirmar pagamento";
+      } else {
+        note.innerHTML = "Entrada de <strong>" + fmt(amount) + "</strong> com o <strong>guardado " + esc(pendingPay.guardadoName) + "</strong>: a conta <strong>continua aberta faltando " + fmt(round2(pendingPay.remaining - amount)) + "</strong> e o saldo livre não muda.";
+        btn.textContent = "Confirmar entrada";
+      }
+      return;
+    }
+    $("payWalletHelp").textContent = "É dessa carteira que o valor sai e é nela que o pagamento fica lançado.";
+    var origem = esc(walletName(pendingPay.wallet));
     if (!(amount > 0)) {
       note.innerHTML = "Informe quanto você vai pagar agora e de onde sai: <strong>" + origem + "</strong>. Pode ser uma <strong>entrada</strong> hoje e o resto amanhã — a conta continua aberta com o que faltar.";
       btn.textContent = "Confirmar pagamento";
@@ -3218,9 +3909,15 @@
     if (!bill) return;
     var occ = billOccurrence(bill, month);
     if (!occ || occ.paid || occ.remaining <= 0.004) return;
+    var linked = linkedGuardado(id, month);
     pendingPay = { id:id, month:month, remaining:occ.remaining, total:round2(bill.amount), paidAmount:occ.paidAmount,
-      wallet: bill.wallet === "empresa" ? "empresa" : "pessoal" };
-    setPayWallet(pendingPay.wallet);
+      wallet: bill.wallet === "empresa" ? "empresa" : "pessoal",
+      guardadoId: linked ? linked.id : "", guardadoName: linked ? linked.name : "",
+      guardadoBalance: linked ? guardadoBalance(linked) : 0 };
+    var guardBtn = $("payWalletGuardado");
+    guardBtn.style.display = linked ? "" : "none";
+    if (linked) guardBtn.textContent = "Guardado";
+    setPayWallet(linked ? "guardado" : pendingPay.wallet);
     $("payTitle").textContent = (occ.partial ? "Pagar o resto: " : "Pagar: ") + bill.desc;
     $("paySub").textContent = "Total " + fmt(bill.amount)
       + (occ.partial ? " · já pagou " + fmt(occ.paidAmount) + " · falta " + fmt(occ.remaining) : "")
@@ -3264,13 +3961,17 @@
       toast("Valor maior do que falta: no máximo " + fmt(pendingPay.remaining) + ".");
       $("payAmount").focus(); $("payAmount").select(); return;
     }
+    if (pendingPay.wallet === "guardado" && amount > pendingPay.guardadoBalance + 0.004) {
+      toast("No guardado só há " + fmt(pendingPay.guardadoBalance) + ". Ajuste o valor ou troque Tirar de onde?.");
+      $("payAmount").focus(); $("payAmount").select(); return;
+    }
     var date = $("payDate").value || todayStr;
     var pp = pendingPay;
     $("payOverlay").classList.remove("open");
     pendingPay = null;
-    payBill(pp.id, pp.month, date, amount, pp.wallet);
+    payBill(pp.id, pp.month, date, amount, pp.wallet, pp.wallet === "guardado" ? pp.guardadoId : "");
   });
-  function payBill(id, month, payDate, payAmount, payWallet){
+  function payBill(id, month, payDate, payAmount, payWallet, guardadoId){
     var bill = findBill(id);
     if (!bill) return;
     var occ = billOccurrence(bill, month);
@@ -3278,23 +3979,29 @@
     var amount = round2(payAmount == null ? occ.remaining : payAmount);
     if (!(amount > 0) || amount > occ.remaining + 0.004) return;
     var date = payDate || todayStr;
+    var guardado = guardadoId ? guardadoById(guardadoId) : null;
+    if (guardado && amount > guardadoBalance(guardado) + 0.004) return;
     var wallet = payWallet === "pessoal" || payWallet === "empresa" ? payWallet
       : (bill.wallet === "empresa" ? "empresa" : "pessoal");
     var entry = {
       id: uid(), type: "out", desc: bill.desc, amount: amount,
       date: date,
       cat: bill.cat, wallet: wallet, created: Date.now(), cardId: bill.cardId || "",
-      billRef: bill.id, billMonth: month
+      billRef: bill.id, billMonth: month, guardadoId: guardado ? guardado.id : ""
     };
-    ensurePayments(bill, month).push({ id: uid(), date: date, amount: amount, entryId: entry.id, wallet: wallet });
+    var paymentId = uid();
+    ensurePayments(bill, month).push({ id: paymentId, date: date, amount: amount, entryId: entry.id, wallet: wallet,
+      source: guardado ? "guardado" : "", guardadoId: guardado ? guardado.id : "" });
+    if (guardado) allocateGuardadoUse(guardado, amount, date, bill, month, paymentId, entry.id);
     state.entries.push(entry);
     syncPaidFlag(bill, month);
     save(); render();
     var falta = round2(occ.remaining - amount);
+    var origemTxt = guardado ? "do guardado " + guardado.name : "de " + walletName(wallet);
     if (falta > 0.004) {
-      toast("Entrada registrada em " + fmtDate(date) + ": " + bill.desc + " — " + fmt(amount) + ", tirado de " + walletName(wallet) + ". Ainda falta " + fmt(falta) + ".");
+      toast("Entrada registrada em " + fmtDate(date) + ": " + bill.desc + " — " + fmt(amount) + ", tirado " + origemTxt + ". Ainda falta " + fmt(falta) + ".");
     } else {
-      toast("Conta paga em " + fmtDate(date) + ": " + bill.desc + " — " + fmt(amount) + ", tirado de " + walletName(wallet) + ". Saiu do Falta pagar.");
+      toast("Conta paga em " + fmtDate(date) + ": " + bill.desc + " — " + fmt(amount) + ", tirado " + origemTxt + ". Saiu do Falta pagar.");
     }
   }
   function unpayBill(id, month){
@@ -3302,8 +4009,9 @@
     if (!bill) return;
     var origens = [];
     billPaymentsList(bill, month).forEach(function(pay){
-      var nome = walletName(pay.wallet);
+      var nome = pay.source === "guardado" ? "o guardado" : walletName(pay.wallet);
       if (origens.indexOf(nome) === -1) origens.push(nome);
+      removeGuardadoUse(pay.id, pay.entryId);
     });
     if (bill.paid) delete bill.paid[month];
     if (bill.payments) delete bill.payments[month];
@@ -3320,7 +4028,8 @@
     pays.forEach(function(pay, i){ if (pay.id === paymentKey || pay.entryId === paymentKey) idx = i; });
     if (idx === -1) return;
     var removed = pays.splice(idx, 1)[0];
-    var origem = walletName(paymentWallet(bill, removed));
+    var origem = removed.source === "guardado" ? "o guardado" : walletName(paymentWallet(bill, removed));
+    removeGuardadoUse(removed.id, removed.entryId);
     if (removed.entryId) {
       state.entries = state.entries.filter(function(e){ return e.id !== removed.entryId; });
     }
@@ -3388,6 +4097,10 @@
     if (editing.kind === "entry") {
       var e = state.entries.filter(function(x){ return x.id === editing.id; })[0];
       if (e) {
+        if (e.guardadoId && (round2(amount) !== round2(e.amount) || $("eWallet").value !== e.wallet)) {
+          toast("Esse pagamento saiu do guardado. Para mudar valor ou carteira, desfaça o pagamento na conta e pague de novo.");
+          return;
+        }
         var billDoLanc = e.billRef ? findBill(e.billRef) : null;
         if (billDoLanc && e.billMonth) {
           var occLanc = billOccurrence(billDoLanc, e.billMonth);
@@ -3448,6 +4161,7 @@
     var e = state.entries.filter(function(x){ return x.id === id; })[0];
     if (!e) return;
     askConfirm("Apagar lançamento?", "“" + e.desc + "” — " + fmt(e.amount) + " (" + fmtDate(e.date) + "). Essa ação não tem volta.", function(){
+      removeGuardadoUse("", e.id);
       if (e.billRef && e.billMonth) {
         var b = findBill(e.billRef);
         if (b) {
@@ -3575,7 +4289,8 @@
       + '<div class="stat"><span class="k">Empresa</span><span class="v">' + esc(companyName()) + '</span></div>'
       + '<div class="stat"><span class="k">Lançamentos anotados</span><span class="v">' + state.entries.length + '</span></div>'
       + '<div class="stat"><span class="k">Contas anotadas</span><span class="v">' + state.bills.length + '</span></div>'
-      + '<div class="stat"><span class="k">Cartões cadastrados</span><span class="v">' + (state.cards||[]).length + '</span></div>';
+      + '<div class="stat"><span class="k">Cartões cadastrados</span><span class="v">' + (state.cards||[]).length + '</span></div>'
+      + '<div class="stat"><span class="k">Guardados</span><span class="v">' + guardadosList().length + '</span></div>';
   }
 
   /* ---------- divisão do dia (salário do dia por porcentagens) ---------- */
@@ -4404,9 +5119,9 @@
   }
   $("btnExport").addEventListener("click", function(){
     var payload = {
-      app: "grupo-cabral-html", version: 3, exportedAt: new Date().toISOString(),
+      app: "grupo-cabral-html", version: 4, exportedAt: new Date().toISOString(),
       profile: { name:currentUser.name, company:currentUser.company },
-      entries: state.entries, bills: state.bills, cards: state.cards || [], goal: state.goal, divisao: state.divisao
+      entries: state.entries, bills: state.bills, cards: state.cards || [], goal: state.goal, divisao: state.divisao, guardados: guardadosList()
     };
     download("grupo-cabral-backup-" + todayStr + ".json", JSON.stringify(payload, null, 2), "application/json");
     toast("Backup baixado. Guarde esse arquivo em um lugar seguro.");
@@ -4422,9 +5137,9 @@
         var data = JSON.parse(String(reader.result));
         if (!data || !Array.isArray(data.entries) || !Array.isArray(data.bills)) throw new Error("formato");
         askConfirm("Importar backup?",
-          "O backup tem " + data.entries.length + " lançamentos, " + data.bills.length + " contas e " + (Array.isArray(data.cards) ? data.cards.length : 0) + " cartões. Ele substitui os dados neste navegador.",
+          "O backup tem " + data.entries.length + " lançamentos, " + data.bills.length + " contas, " + (Array.isArray(data.cards) ? data.cards.length : 0) + " cartões e " + (Array.isArray(data.guardados) ? data.guardados.length : 0) + " guardados. Ele substitui os dados neste navegador.",
           function(){
-            state = migrateWallet({ entries: data.entries, bills: data.bills, cards: Array.isArray(data.cards) ? data.cards : [], goal: data.goal || {label:"", amount:0}, divisao: data.divisao || state.divisao });
+            state = migrateWallet({ entries: data.entries, bills: data.bills, cards: Array.isArray(data.cards) ? data.cards : [], goal: data.goal || {label:"", amount:0}, divisao: data.divisao || state.divisao, guardados: Array.isArray(data.guardados) ? data.guardados : [] });
             if (data.profile && data.profile.company) currentUser.company = data.profile.company;
             if (data.profile && data.profile.name) currentUser.name = data.profile.name;
             save(); renderUserChrome(); render();
@@ -4447,7 +5162,7 @@
      "contaInfo","sideUserName","sideUserMeta",
      "scanWizard","monitorStrip","scoreBox","smartAlerts","flowChart","monitorKpis","compareStats",
      "nextBills","catPctChart","topExpenses","entrySummary","cardRows","homeCardRows","cardsSummary",
-     "divCats","divResultLines","divHistory"]
+     "divCats","divResultLines","divHistory","guardadoRows","guardadoSummary","guardBillPicker","guardFormSummary"]
       .forEach(function(id){ var el = clone.querySelector("#" + id); if (el) { el.innerHTML = ""; el.classList.remove("open"); } });
     clone.querySelectorAll("[data-scan-lib]").forEach(function(s){ s.remove(); });
     var sp = clone.querySelector("#scanPreview");
@@ -4459,6 +5174,7 @@
     var sst = clone.querySelector("#scanStatus");
     if (sst) sst.classList.remove("open");
     clone.querySelectorAll(".overlay").forEach(function(o){ o.classList.remove("open"); });
+    var gfc = clone.querySelector("#guardadoFormCard"); if (gfc) gfc.style.display = "none";
     if (cbody) cbody.dataset.view = "inicio";
     clone.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("active", v.id === "view-inicio"); });
     var cside = clone.querySelector(".side");
@@ -4511,7 +5227,7 @@
 
   document.addEventListener("keydown", function(ev){
     if (ev.key === "Escape") {
-      ["editOverlay","confirmOverlay","payOverlay"].forEach(function(id){ $(id).classList.remove("open"); });
+      ["editOverlay","confirmOverlay","payOverlay","guardMoveOverlay"].forEach(function(id){ $(id).classList.remove("open"); });
     }
   });
 

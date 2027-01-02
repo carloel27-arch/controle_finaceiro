@@ -6,7 +6,7 @@
    Ao mudar este arquivo, troque a versão abaixo. */
 "use strict";
 
-var SW_VERSION = "2027-01-02-1";
+var SW_VERSION = "2027-01-02-2";
 var CACHE_NAME = "grupo-cabral-" + SW_VERSION;
 
 self.addEventListener("install", function (event) {
@@ -14,7 +14,7 @@ self.addEventListener("install", function (event) {
     (async function () {
       try {
         var cache = await caches.open(CACHE_NAME);
-        var arquivos = ["./", "./index.html"];
+        var arquivos = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
         await Promise.allSettled(
           arquivos.map(async function (url) {
             var resposta = await fetch(url, { cache: "no-store", credentials: "same-origin" });
