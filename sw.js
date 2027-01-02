@@ -6,7 +6,7 @@
    Ao mudar este arquivo, troque a versão abaixo. */
 "use strict";
 
-var SW_VERSION = "2027-01-02-2";
+var SW_VERSION = "2027-01-02-3";
 var CACHE_NAME = "grupo-cabral-" + SW_VERSION;
 
 self.addEventListener("install", function (event) {

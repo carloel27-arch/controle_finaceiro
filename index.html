@@ -872,20 +872,31 @@
   .pay-quick button{flex:1 1 auto;border:1px solid var(--line2);background:transparent;color:var(--gold2);
     border-radius:999px;padding:10px 14px;min-height:44px;font:inherit;font-size:.92rem;font-weight:750;cursor:pointer;white-space:nowrap}
   .pay-quick button:hover{border-color:var(--gold-dim);background:var(--accent-soft)}
-  .bc-top2{display:flex;gap:15px;align-items:flex-start}
-  .bill-ico{width:57px;height:57px;flex:0 0 57px;border-radius:50%;display:grid;place-items:center;
+  /* Cartão de conta em grade: nome e valor em cima. No celular (regras
+     abaixo) o selo ganha linha própria abaixo do nome e os detalhes vêm
+     depois — selo longo ("Paga em ... · de ...", "Parcial — falta ...")
+     nunca espreme o nome nem quebra letra por letra. */
+  .bc-top2{display:grid;column-gap:15px;row-gap:5px;align-items:start;
+    grid-template-columns:57px minmax(0,1fr) auto;
+    grid-template-areas:"ico desc amount" "ico meta badge"}
+  .bill-ico{grid-area:ico;width:57px;height:57px;border-radius:50%;display:grid;place-items:center;
     background:var(--accent-soft);color:var(--gold)}
   .bill-ico svg{width:29px;height:29px}
-  .bill-info{flex:1;min-width:0}
-  .bill-desc{font-weight:800;font-size:1.1rem;overflow-wrap:anywhere}
-  .bill-meta{color:var(--muted);font-size:.9rem;margin-top:5px;display:flex;flex-direction:column;gap:3px}
-  .bill-meta span{display:flex;align-items:center;gap:7px;min-width:0}
+  .bill-desc{grid-area:desc;min-width:0;font-weight:800;font-size:1.1rem;line-height:1.3;overflow-wrap:break-word}
+  .bill-meta{grid-area:meta;min-width:0;color:var(--muted);font-size:.9rem;display:flex;flex-direction:column;gap:3px}
+  .bill-meta span{display:flex;align-items:center;gap:7px;min-width:0;overflow-wrap:break-word}
   .bill-meta svg{width:15px;height:15px;flex:0 0 15px;color:var(--faint)}
-  .bill-right{text-align:right;flex:0 0 auto}
-  .bill-amount{font-weight:850;font-size:1.18rem;white-space:nowrap}
-  .prazo{display:inline-flex;align-items:center;gap:5px;margin-top:7px;padding:4px 11px;border-radius:999px;
-    border:1.4px solid currentColor;font-size:.79rem;font-weight:800;white-space:nowrap}
-  .prazo svg{width:13px;height:13px}
+  .bill-amount{grid-area:amount;text-align:right;font-weight:850;font-size:1.18rem;white-space:nowrap}
+  .prazo{grid-area:badge;justify-self:end;display:inline-flex;align-items:center;gap:5px;margin-top:2px;
+    padding:4px 11px;border-radius:999px;max-width:100%;
+    border:1.4px solid currentColor;font-size:.79rem;font-weight:800;line-height:1.35;
+    white-space:normal;overflow-wrap:break-word}
+  .prazo svg{width:13px;height:13px;flex:0 0 13px}
+  /* Linha compacta de conta (Início): nome quebra em palavras e o selo
+     desce de linha em vez de ser cortado. */
+  .row.bill-row .desc{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;line-height:1.35}
+  .row.bill-row .meta{overflow-wrap:break-word}
+  .row.bill-row .prazo{margin:4px 0 2px 7px;vertical-align:middle}
   .prazo.red{color:var(--red);background:var(--out-soft)}
   .prazo.amber{color:var(--amber);background:var(--amber-soft)}
   .prazo.gold{color:var(--gold2);background:var(--accent-soft)}
@@ -938,12 +949,16 @@
   html[data-mode="mob"] .cr-ico svg{width:24px;height:24px}
   html[data-mode="mob"] .cr-total .k{font-size:.86rem}
   html[data-mode="mob"] .bill-card{padding:16px;border-radius:20px}
-  html[data-mode="mob"] .bill-ico{width:49px;height:49px;flex-basis:49px}
+  /* Celular: nome em cima (largura que sobra ao lado do valor, quebrando
+     em palavras), selo em linha própria abaixo do nome, detalhes abaixo. */
+  html[data-mode="mob"] .bc-top2{grid-template-columns:49px minmax(0,1fr) auto;column-gap:12px;row-gap:7px;
+    grid-template-areas:"ico desc amount" "ico badge badge" "ico meta meta"}
+  html[data-mode="mob"] .bill-ico{width:49px;height:49px}
   html[data-mode="mob"] .bill-ico svg{width:25px;height:25px}
-  html[data-mode="mob"] .bill-desc{font-size:1.02rem}
+  html[data-mode="mob"] .bill-desc{font-size:1.02rem;padding-top:3px}
   html[data-mode="mob"] .bill-meta{font-size:.83rem}
-  html[data-mode="mob"] .bill-amount{font-size:1.02rem}
-  html[data-mode="mob"] .prazo{font-size:.73rem;padding:3px 9px}
+  html[data-mode="mob"] .bill-amount{font-size:1.02rem;padding-top:3px}
+  html[data-mode="mob"] .prazo{justify-self:start;margin-top:0;font-size:.73rem;padding:3px 9px}
   html[data-mode="mob"] .bill-acts .pay-btn{flex:1 1 auto}
   html[data-mode="mob"] .contas-footer{padding:16px;gap:12px}
   html[data-mode="mob"] .bottom-nav .bn-anotar .bn-circle{width:60px;height:60px;margin-top:-26px;
@@ -951,6 +966,13 @@
   @media (max-width:700px){
     html[data-mode="desk"] .brand .sub{display:none}
     html[data-mode="desk"] .brand-ico{display:none}
+    /* Versão computador em tela estreita: mesmo cartão do celular,
+       para o selo longo não espremer o nome. */
+    .bc-top2{grid-template-columns:49px minmax(0,1fr) auto;column-gap:12px;row-gap:7px;
+      grid-template-areas:"ico desc amount" "ico badge badge" "ico meta meta"}
+    .bill-ico{width:49px;height:49px}
+    .bill-ico svg{width:25px;height:25px}
+    .prazo{justify-self:start;margin-top:0}
     .cr-totais{grid-template-columns:1fr}
     .cr-total + .cr-total{border-left:0;border-top:1px solid var(--line);padding:14px 0 0;margin-top:14px}
   }
@@ -2544,14 +2566,15 @@
     var kindTxt = b.kind === "fixa" ? "Fixa mensal" : b.kind === "parcelada" ? "Parcela " + o.parcela : "Conta do mês";
     var html = '<div class="bill-card' + (o.paid ? " paid" : o.partial ? " partial" : "") + '"><div class="bc-top2">'
       + '<div class="bill-ico" aria-hidden="true">' + billIcon(b) + '</div>'
-      + '<div class="bill-info"><div class="bill-desc">' + esc(b.desc) + '</div>'
+      + '<div class="bill-desc">' + esc(b.desc) + '</div>'
+      + '<div class="bill-amount">' + fmt(b.amount) + '</div>'
+      + prazoBadge(o)
       + '<div class="bill-meta">'
       + '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Vence ' + fmtDate(o.due) + '</span>'
       + '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 3.6 21 12l-9 9-8.4-8.4V4.2a.6.6 0 0 1 .6-.6Z"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/></svg>'
       + kindTxt + ' · ' + esc(b.cat) + ' · ' + esc(walletName(b.wallet))
       + (cardById(b.cardId) ? ' · ' + esc(cardLabel(cardById(b.cardId))) : '') + '</span>'
-      + '</div></div>'
-      + '<div class="bill-right"><div class="bill-amount">' + fmt(b.amount) + '</div>' + prazoBadge(o) + '</div>'
+      + '</div>'
       + '</div>';
     if (o.partial || (o.paid && o.payments.length > 1)) {
       var pctPago = b.amount > 0 ? Math.min(100, Math.round(o.paidAmount / b.amount * 100)) : 0;
@@ -2576,7 +2599,7 @@
     var soon = !o.paid && !late && o.due <= dateStr(new Date(today.getTime() + 7*864e5));
     var badge = prazoBadge(o);
     var kindTxt = b.kind === "fixa" ? "Fixa mensal" : b.kind === "parcelada" ? "Parcela " + o.parcela : "Conta do mês";
-    var html = '<div class="row">'
+    var html = '<div class="row bill-row">'
       + '<div class="dot ' + (late ? "red" : o.paid ? "green" : o.partial ? "amber" : "") + '">' + ICO.bill + '</div>'
       + '<div class="info"><div class="desc">' + esc(b.desc) + badge + '</div>'
       + '<div class="meta">Vence ' + fmtDate(o.due) + ' · ' + kindTxt + ' · ' + esc(b.cat) + ' · ' + esc(walletName(b.wallet)) + (cardById(b.cardId) ? ' · ' + esc(cardLabel(cardById(b.cardId))) : '') + '</div></div>'
