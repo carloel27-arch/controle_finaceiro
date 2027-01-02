@@ -4527,5 +4527,52 @@
   }
 })();
 </script>
+<script>
+  /* ---------- Atualização do aplicativo instalado (PWA) ----------
+     Registra o sw.js (arquivo ao lado deste HTML no site) para o
+     aplicativo baixado não ficar preso numa versão antiga: ele busca
+     a versão nova ao abrir e ao voltar para o aplicativo e, quando uma
+     versão nova assume, recarrega uma única vez. Os dados salvos neste
+     aparelho (localStorage) não são apagados nem alterados. */
+  (function(){
+    if (!("serviceWorker" in navigator)) return;
+    if (location.protocol !== "http:" && location.protocol !== "https:") return;
+    try { if (window.top !== window.self) return; } catch (e) { /* segue */ }
+
+    var recarregando = false;
+    var jaControlado = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", function(){
+      if (!jaControlado) { jaControlado = true; return; } /* 1ª instalação: não recarrega à toa */
+      if (recarregando) return;
+      recarregando = true;
+      window.location.reload();
+    });
+
+    function registrar(){
+      /* updateViaCache "none": confere o sw.js direto na rede,
+         sem a memória HTTP segurar a versão antiga. */
+      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function(reg){
+        function verificar(){
+          try {
+            var p = reg.update();
+            if (p && p.catch) p.catch(function(){});
+          } catch (e) { /* sem internet agora: tenta na próxima abertura */ }
+        }
+        verificar();
+        document.addEventListener("visibilitychange", function(){
+          if (document.visibilityState === "visible") verificar();
+        });
+        window.addEventListener("focus", verificar);
+        window.addEventListener("pageshow", verificar);
+        window.addEventListener("online", verificar);
+      }).catch(function(){
+        /* Sem sw.js ao lado (ex.: este HTML baixado sozinho): abre normal, sem atualização automática. */
+      });
+    }
+
+    if (document.readyState === "complete") registrar();
+    else window.addEventListener("load", registrar);
+  })();
+</script>
 </body>
 </html>
