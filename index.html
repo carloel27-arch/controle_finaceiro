@@ -859,6 +859,9 @@
   .bh-title{font-size:.84rem;font-weight:800;color:var(--muted)}
   .bh-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.92rem;color:var(--muted)}
   .bh-row .bh-amt{margin-left:auto;font-weight:800;color:var(--text);white-space:nowrap}
+  .bh-row .bh-src{white-space:nowrap}
+  #payWallet{flex-wrap:nowrap}
+  #payWallet button{flex:1;min-width:0;min-height:48px;padding:10px 8px;font-size:1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .bh-undo{border:1px solid var(--line2);background:transparent;color:var(--gold2);border-radius:999px;
     padding:6px 13px;min-height:36px;font:inherit;font-size:.85rem;font-weight:750;cursor:pointer}
   .bh-undo:hover{border-color:var(--gold-dim)}
@@ -1921,6 +1924,14 @@
       </div>
     </div>
     <div class="field">
+      <label id="payWalletLabel">Tirar de onde?</label>
+      <div class="seg" id="payWallet" role="group" aria-labelledby="payWalletLabel">
+        <button type="button" data-pay-wallet="pessoal" aria-pressed="true">Pessoal</button>
+        <button type="button" data-pay-wallet="empresa" aria-pressed="false"><span class="company-label">Empresa</span></button>
+      </div>
+      <span class="help">É dessa carteira que o valor sai e é nela que o pagamento fica lançado.</span>
+    </div>
+    <div class="field">
       <label for="payDate">Data do pagamento</label>
       <input id="payDate" type="date" required>
       <span class="help">Pode ajustar se você pagou em outro dia.</span>
@@ -2019,6 +2030,8 @@
   function migrateWallet(data){
     if (!data) return blankState();
     (data.entries||[]).forEach(function(e){ if (e.wallet !== "pessoal") e.wallet = "empresa"; });
+    var entryWalletById = {};
+    (data.entries||[]).forEach(function(e){ if (e.id) entryWalletById[e.id] = e.wallet; });
     (data.bills||[]).forEach(function(b){
       if (b.wallet !== "pessoal") b.wallet = "empresa";
       if (!b.paid || typeof b.paid !== "object") b.paid = {};
@@ -2028,7 +2041,9 @@
         b.payments[m] = b.payments[m].filter(function(pay){
           return pay && Number(pay.amount) > 0;
         }).map(function(pay){
-          return { id: String(pay.id || ""), date: String(pay.date || ""), amount: Math.round(Number(pay.amount)*100)/100, entryId: String(pay.entryId || "") };
+          return { id: String(pay.id || ""), date: String(pay.date || ""), amount: Math.round(Number(pay.amount)*100)/100, entryId: String(pay.entryId || ""),
+            wallet: pay.wallet === "pessoal" || pay.wallet === "empresa" ? pay.wallet
+              : (entryWalletById[pay.entryId] || entryWalletById[pay.id] || b.wallet) };
         });
       });
     });
@@ -2188,25 +2203,34 @@
   function round2(n){ return Math.round((Number(n)||0)*100)/100; }
   /* Pagamentos de uma conta num mês. Conta antiga (só bill.paid[month] +
      lançamento) continua valendo como paga por inteiro. */
+  /* De onde saiu cada pagamento: o que foi escolhido ao pagar; pagamento
+     antigo (sem essa marca) vale pela carteira do lançamento, senão a da conta. */
+  function paymentWallet(bill, pay){
+    if (pay && (pay.wallet === "pessoal" || pay.wallet === "empresa")) return pay.wallet;
+    var entry = pay && state.entries.filter(function(e){ return e.id === pay.entryId || e.id === pay.id; })[0];
+    if (entry && (entry.wallet === "pessoal" || entry.wallet === "empresa")) return entry.wallet;
+    return bill.wallet === "empresa" ? "empresa" : "pessoal";
+  }
   function billPaymentsList(bill, month){
     if (bill.payments && Array.isArray(bill.payments[month])) {
       return bill.payments[month].filter(function(pay){ return pay && Number(pay.amount) > 0; })
-        .map(function(pay){ return { id: pay.id || pay.entryId || "", date: pay.date || "", amount: round2(pay.amount), entryId: pay.entryId || "" }; })
+        .map(function(pay){ return { id: pay.id || pay.entryId || "", date: pay.date || "", amount: round2(pay.amount), entryId: pay.entryId || "", wallet: paymentWallet(bill, pay) }; })
         .sort(function(a,b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
     }
     var entries = state.entries.filter(function(e){ return e.billRef === bill.id && e.billMonth === month; });
     if (entries.length) {
-      return entries.map(function(e){ return { id: e.id, date: e.date, amount: round2(e.amount), entryId: e.id }; })
+      return entries.map(function(e){ return { id: e.id, date: e.date, amount: round2(e.amount), entryId: e.id, wallet: e.wallet === "empresa" ? "empresa" : "pessoal" }; })
         .sort(function(a,b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
     }
     if (bill.paid && bill.paid[month]) {
-      return [{ id: "legado-" + month, date: typeof bill.paid[month] === "string" ? bill.paid[month] : "", amount: round2(bill.amount), entryId: "" }];
+      return [{ id: "legado-" + month, date: typeof bill.paid[month] === "string" ? bill.paid[month] : "", amount: round2(bill.amount), entryId: "", wallet: bill.wallet === "empresa" ? "empresa" : "pessoal" }];
     }
     return [];
   }
   function ensurePayments(bill, month){
     if (!bill.payments || typeof bill.payments !== "object") bill.payments = {};
     if (!Array.isArray(bill.payments[month])) bill.payments[month] = billPaymentsList(bill, month);
+    else bill.payments[month].forEach(function(pay){ if (pay) pay.wallet = paymentWallet(bill, pay); });
     return bill.payments[month];
   }
   function syncPaidFlag(bill, month){
@@ -2317,7 +2341,8 @@
   function prazoBadge(o){
     var clock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
     if (o.paid) {
-      return '<span class="prazo green">' + clock + (o.paidDate ? "Paga em " + fmtDate(o.paidDate) : "Paga") + '</span>';
+      var origemUnica = o.payments.length === 1 ? " · de " + esc(walletName(o.payments[0].wallet)) : "";
+      return '<span class="prazo green">' + clock + (o.paidDate ? "Paga em " + fmtDate(o.paidDate) : "Paga") + origemUnica + '</span>';
     }
     if (o.partial) {
       return '<span class="prazo amber">' + clock + "Parcial — falta " + fmt(o.remaining) + '</span>';
@@ -2335,6 +2360,7 @@
     return '<div class="bill-history"><div class="bh-title">Pagamentos feitos</div>'
       + o.payments.map(function(pay){
           return '<div class="bh-row"><span>' + (pay.date ? fmtDate(pay.date) : "sem data") + '</span>'
+            + '<span class="bh-src">de ' + esc(walletName(pay.wallet)) + '</span>'
             + '<span class="bh-amt">' + fmt(pay.amount) + '</span>'
             + '<button type="button" class="bh-undo" data-unpay-one="' + b.id + '" data-month="' + o.month
             + '" data-payment="' + esc(pay.id || pay.entryId) + '" aria-label="Desfazer pagamento de ' + fmt(pay.amount)
@@ -3156,23 +3182,33 @@
 
   /* ---------- pagar / desfazer (inclusive entrada / parcial) ---------- */
   function findBill(id){ return state.bills.filter(function(b){ return b.id === id; })[0]; }
-  var pendingPay = null; // {id, month, remaining, total, paidAmount}
+  var pendingPay = null; // {id, month, remaining, total, paidAmount, wallet}
   function moneyInput(v){ return round2(v).toLocaleString("pt-BR",{minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function setPayWallet(w){
+    if (!pendingPay) return;
+    pendingPay.wallet = w === "empresa" ? "empresa" : "pessoal";
+    document.querySelectorAll("#payWallet button").forEach(function(b){
+      var on = b.dataset.payWallet === pendingPay.wallet;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
   function updatePayNote(){
     if (!pendingPay) return;
     var amount = parseMoney($("payAmount").value);
+    var origem = esc(walletName(pendingPay.wallet));
     var note = $("payNote"), btn = $("payConfirm");
     if (!(amount > 0)) {
-      note.innerHTML = "Informe quanto você vai pagar agora. Pode ser uma <strong>entrada</strong> hoje e o resto amanhã — a conta continua aberta com o que faltar.";
+      note.innerHTML = "Informe quanto você vai pagar agora e de onde sai: <strong>" + origem + "</strong>. Pode ser uma <strong>entrada</strong> hoje e o resto amanhã — a conta continua aberta com o que faltar.";
       btn.textContent = "Confirmar pagamento";
     } else if (round2(amount) > pendingPay.remaining + 0.004) {
       note.innerHTML = "Esse valor é maior do que falta (<strong>" + fmt(pendingPay.remaining) + "</strong>). Ajuste para no máximo esse valor.";
       btn.textContent = "Confirmar pagamento";
     } else if (round2(amount) >= pendingPay.remaining - 0.004) {
-      note.innerHTML = "Quita a conta: o valor <strong>sai do “Falta pagar”</strong>, entra no <strong>“Já pago”</strong>, é descontado do saldo e fica no histórico. Se errar, use <strong>Desfazer</strong> no cartão da conta.";
+      note.innerHTML = "Quita a conta: <strong>" + fmt(amount) + "</strong> sai de <strong>" + origem + "</strong>, sai do “Falta pagar”, entra no “Já pago” e fica no histórico. Se errar, use <strong>Desfazer</strong> no cartão da conta — o valor volta para " + origem + ".";
       btn.textContent = "Confirmar pagamento";
     } else {
-      note.innerHTML = "Entrada de <strong>" + fmt(amount) + "</strong>: sai do saldo e entra no “Já pago”, mas a conta <strong>continua aberta faltando "
+      note.innerHTML = "Entrada de <strong>" + fmt(amount) + "</strong> tirada de <strong>" + origem + "</strong>: sai do saldo de " + origem + " e entra no “Já pago”, mas a conta <strong>continua aberta faltando "
         + fmt(round2(pendingPay.remaining - amount)) + "</strong>. Você paga o resto quando quiser, no botão “Pagar o resto”.";
       btn.textContent = "Confirmar entrada";
     }
@@ -3182,11 +3218,13 @@
     if (!bill) return;
     var occ = billOccurrence(bill, month);
     if (!occ || occ.paid || occ.remaining <= 0.004) return;
-    pendingPay = { id:id, month:month, remaining:occ.remaining, total:round2(bill.amount), paidAmount:occ.paidAmount };
+    pendingPay = { id:id, month:month, remaining:occ.remaining, total:round2(bill.amount), paidAmount:occ.paidAmount,
+      wallet: bill.wallet === "empresa" ? "empresa" : "pessoal" };
+    setPayWallet(pendingPay.wallet);
     $("payTitle").textContent = (occ.partial ? "Pagar o resto: " : "Pagar: ") + bill.desc;
     $("paySub").textContent = "Total " + fmt(bill.amount)
       + (occ.partial ? " · já pagou " + fmt(occ.paidAmount) + " · falta " + fmt(occ.remaining) : "")
-      + " · vencimento em " + fmtDate(occ.due) + " · " + walletName(bill.wallet) + ".";
+      + " · vencimento em " + fmtDate(occ.due) + " · carteira da conta: " + walletName(bill.wallet) + ".";
     $("payAmount").value = moneyInput(occ.remaining);
     $("payQuickAll").textContent = "Tudo · " + fmt(occ.remaining);
     $("payQuickHalf").textContent = "Metade · " + fmt(round2(occ.remaining/2));
@@ -3198,6 +3236,12 @@
     $("payAmount").select();
   }
   $("payAmount").addEventListener("input", updatePayNote);
+  $("payWallet").addEventListener("click", function(ev){
+    var b = ev.target.closest("button[data-pay-wallet]");
+    if (!b || !pendingPay) return;
+    setPayWallet(b.dataset.payWallet);
+    updatePayNote();
+  });
   $("payQuickAll").addEventListener("click", function(){
     if (!pendingPay) return;
     $("payAmount").value = moneyInput(pendingPay.remaining); updatePayNote(); $("payAmount").focus();
@@ -3224,9 +3268,9 @@
     var pp = pendingPay;
     $("payOverlay").classList.remove("open");
     pendingPay = null;
-    payBill(pp.id, pp.month, date, amount);
+    payBill(pp.id, pp.month, date, amount, pp.wallet);
   });
-  function payBill(id, month, payDate, payAmount){
+  function payBill(id, month, payDate, payAmount, payWallet){
     var bill = findBill(id);
     if (!bill) return;
     var occ = billOccurrence(bill, month);
@@ -3234,31 +3278,39 @@
     var amount = round2(payAmount == null ? occ.remaining : payAmount);
     if (!(amount > 0) || amount > occ.remaining + 0.004) return;
     var date = payDate || todayStr;
+    var wallet = payWallet === "pessoal" || payWallet === "empresa" ? payWallet
+      : (bill.wallet === "empresa" ? "empresa" : "pessoal");
     var entry = {
       id: uid(), type: "out", desc: bill.desc, amount: amount,
       date: date,
-      cat: bill.cat, wallet: bill.wallet, created: Date.now(), cardId: bill.cardId || "",
+      cat: bill.cat, wallet: wallet, created: Date.now(), cardId: bill.cardId || "",
       billRef: bill.id, billMonth: month
     };
-    ensurePayments(bill, month).push({ id: uid(), date: date, amount: amount, entryId: entry.id });
+    ensurePayments(bill, month).push({ id: uid(), date: date, amount: amount, entryId: entry.id, wallet: wallet });
     state.entries.push(entry);
     syncPaidFlag(bill, month);
     save(); render();
     var falta = round2(occ.remaining - amount);
     if (falta > 0.004) {
-      toast("Entrada registrada em " + fmtDate(date) + ": " + bill.desc + " — " + fmt(amount) + ". Ainda falta " + fmt(falta) + ".");
+      toast("Entrada registrada em " + fmtDate(date) + ": " + bill.desc + " — " + fmt(amount) + ", tirado de " + walletName(wallet) + ". Ainda falta " + fmt(falta) + ".");
     } else {
-      toast("Conta paga em " + fmtDate(date) + ": " + bill.desc + " — " + fmt(amount) + ". Saiu do Falta pagar.");
+      toast("Conta paga em " + fmtDate(date) + ": " + bill.desc + " — " + fmt(amount) + ", tirado de " + walletName(wallet) + ". Saiu do Falta pagar.");
     }
   }
   function unpayBill(id, month){
     var bill = findBill(id);
     if (!bill) return;
+    var origens = [];
+    billPaymentsList(bill, month).forEach(function(pay){
+      var nome = walletName(pay.wallet);
+      if (origens.indexOf(nome) === -1) origens.push(nome);
+    });
     if (bill.paid) delete bill.paid[month];
     if (bill.payments) delete bill.payments[month];
     state.entries = state.entries.filter(function(e){ return !(e.billRef === id && e.billMonth === month); });
     save(); render();
-    toast("Pagamento desfeito: " + bill.desc + " voltou para “Falta pagar”.");
+    toast("Pagamento desfeito: " + bill.desc + " voltou para “Falta pagar”"
+      + (origens.length ? " e o valor foi devolvido para " + origens.join(" e ") : "") + ".");
   }
   function unpayOnePayment(id, month, paymentKey){
     var bill = findBill(id);
@@ -3268,13 +3320,14 @@
     pays.forEach(function(pay, i){ if (pay.id === paymentKey || pay.entryId === paymentKey) idx = i; });
     if (idx === -1) return;
     var removed = pays.splice(idx, 1)[0];
+    var origem = walletName(paymentWallet(bill, removed));
     if (removed.entryId) {
       state.entries = state.entries.filter(function(e){ return e.id !== removed.entryId; });
     }
     syncPaidFlag(bill, month);
     save(); render();
     var occ = billOccurrence(bill, month);
-    toast("Pagamento de " + fmt(removed.amount) + " desfeito: " + bill.desc
+    toast("Pagamento de " + fmt(removed.amount) + " desfeito e devolvido para " + origem + ": " + bill.desc
       + (occ && occ.remaining > 0.004 ? " — falta " + fmt(occ.remaining) + "." : "."));
   }
 
@@ -3349,7 +3402,7 @@
         if ($("eDate").value) e.date = $("eDate").value;
         if (billDoLanc && e.billMonth) {
           ensurePayments(billDoLanc, e.billMonth).forEach(function(pay){
-            if (pay.entryId === e.id || pay.id === e.id) { pay.amount = e.amount; pay.date = e.date; }
+            if (pay.entryId === e.id || pay.id === e.id) { pay.amount = e.amount; pay.date = e.date; pay.wallet = e.wallet; }
           });
           syncPaidFlag(billDoLanc, e.billMonth);
         }
@@ -3360,8 +3413,10 @@
         b.desc = desc; b.amount = amount; b.cat = $("eCat").value; b.wallet = $("eWallet").value; b.cardId = $("eCard").value || "";
         var day = Number($("eDay").value);
         if (day >= 1 && day <= 31) b.dueDay = day;
+        /* Pagamento já feito fica na carteira de onde o dinheiro saiu;
+           editar a conta não muda a origem dos pagamentos. */
         state.entries.forEach(function(x){
-          if (x.billRef === b.id) { x.desc = b.desc; x.cat = b.cat; x.wallet = b.wallet; x.cardId = b.cardId || ""; }
+          if (x.billRef === b.id) { x.desc = b.desc; x.cat = b.cat; x.cardId = b.cardId || ""; }
         });
         var mesesPagos = {};
         Object.keys(b.payments || {}).forEach(function(m){ mesesPagos[m] = true; });
